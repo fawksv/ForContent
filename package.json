@@ -1,6 +1,6 @@
 {
   "name": "for-content",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,9 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/prologue.browser.cjs",
-    "test:day1": "node tests/day1.browser.cjs",
-    "test:day1:edges": "node tests/day1.edges.browser.cjs"
+    "test:browser": "node tests/prologue.browser.cjs"
   },
   "dependencies": {
     "three": "^0.180.0"

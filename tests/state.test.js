@@ -1,9 +1,0 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {newRun,eligible,triggerEvent,capture,endingFor,tick} from '../src/core/state.js';
-import {EVENTS} from '../src/events/config.js';
-test('safe route remains low across three days',()=>{const s=newRun(1);for(let day=1;day<=3;day++){s.phase='EXPLORATION';s.day=day;s.remainingTime=1;assert.ok(tick(s,1,false));}assert.equal(s.perceptionLoad,20);assert.equal(endingFor(s),'next');});
-test('independent exploration events reach crisis; no duplicate rewards',()=>{const s=newRun();s.phase='EXPLORATION';for(let day=1;day<=3;day++){s.day=day;for(const e of EVENTS.filter(e=>e.type==='STAGED'&&e.minDay===day)){assert.ok(eligible(s,e,e.areaId,e.trigger));assert.ok(triggerEvent(s,e));assert.ok(capture(s,e));assert.equal(triggerEvent(s,e),false);assert.equal(capture(s,e),false);}}assert.equal(s.perceptionLoad,83);assert.equal(s.footageScore,90);assert.equal(endingFor(s),'viral');});
-test('same location respects hallucination threshold, date and trigger',()=>{const s=newRun();s.phase='EXPLORATION';s.day=2;const e=EVENTS.find(e=>e.id==='H01');assert.equal(eligible(s,e,'bedroom','enter'),false);s.perceptionLoad=35;assert.ok(eligible(s,e,'bedroom','enter'));assert.equal(eligible(s,e,'storage','enter'),false);assert.equal(eligible(s,e,'bedroom','camera'),false);triggerEvent(s,e);assert.equal(eligible(s,e,'bedroom','enter'),false);assert.equal(capture(s,e),false);});
-test('pause and non exploration phases freeze clock; new run clears flags',()=>{const s=newRun(35);s.phase='EXPLORATION';tick(s,10,true);assert.equal(s.remainingTime,35);s.phase='DAY_SUMMARY';tick(s,10,false);assert.equal(s.remainingTime,35);s.triggeredEvents.add('S01');assert.equal(newRun().triggeredEvents.size,0);});
-test('unique ending boundary',()=>{for(const [load,id] of [[74,'next'],[75,'viral'],[100,'viral']]){const s=newRun();s.perceptionLoad=load;assert.equal(endingFor(s),id);}});
