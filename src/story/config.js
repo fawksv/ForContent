@@ -1,6 +1,6 @@
 export const PROLOGUE = {
  version: 1,
- timing: { pullback: 3.7, tutorial: 5, teamMessage: 2.2, stand: 1.1, phoneDelay: 40, pickup: .9, message: 3.3, silence: 1.6, putdown: .8, monologue: 3.4, fade: .9, travel: 1.8, teamLine: 5, equipment: 1.6, turn: 1.5, use: 2 },
+ timing: { pullback: 3.7, tutorial: 5, teamMessage: 4.5, stand: 1.1, phoneDelay: 40, pickup: .9, message: 3.3, silence: 1.6, putdown: .8, monologue: 3.4, fade: .9, travel: 1.8, teamLine: 5, equipment: 1.6, turn: 1.5, use: 2 },
  teamMessages: ['我找到大热点了，你快来，我们现在就去拍摄。','现在警察刚走，今晚我们就把素材拍完，这次的视频一定会大爆'],
  phoneMessages: [
  { sender: '妻子', text: '你什么时候能把钱打过来？' },
