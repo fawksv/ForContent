@@ -1,0 +1,7 @@
+import { CONFIG } from '../config.js';
+export function newRun(seconds = CONFIG.daySeconds) { return { phase: 'PROLOGUE', day: 0, remainingTime: seconds, daySeconds: seconds, footageScore: 0, dayFootage: 0, perceptionLoad: CONFIG.initialLoad, visitedAreas: new Set(), triggeredEvents: new Set(), capturedEvents: new Set(), storyFlags: new Set(), ending: null }; }
+export function eligible(state, e, area, trigger) { return state.phase === 'EXPLORATION' && state.day >= e.minDay && state.day <= e.maxDay && e.areaId === area && e.trigger === trigger && state.perceptionLoad >= (e.minLoad || 0) && !state.triggeredEvents.has(e.id); }
+export function triggerEvent(state, e) { if (state.triggeredEvents.has(e.id)) return false; state.triggeredEvents.add(e.id); state.perceptionLoad = Math.min(100, state.perceptionLoad + e.loadDelta); return true; }
+export function capture(state, e) { if (!e.footageValue || !state.triggeredEvents.has(e.id) || state.capturedEvents.has(e.id)) return false; state.capturedEvents.add(e.id); state.footageScore += e.footageValue; state.dayFootage += e.footageValue; return true; }
+export function endingFor(state) { return state.perceptionLoad >= CONFIG.crisisThreshold ? 'viral' : 'next'; }
+export function tick(state, dt, paused) { if (state.phase === 'EXPLORATION' && !paused) state.remainingTime = Math.max(0, state.remainingTime - dt); return state.remainingTime === 0 && state.phase === 'EXPLORATION'; }
