@@ -1,0 +1,15 @@
+Character asset credits (from the original GLB asset.extras metadata)
+
+Female Character 2 — Empire's 3D
+Author: https://sketchfab.com/Empire223
+Source: https://sketchfab.com/3d-models/female-character-2-5d139e8d106c425b9ab904674daa4fe5
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+File: models/female_character.glb
+Game modifications: runtime size normalization, arm posing and procedural skeletal movement. Original GLB unchanged.
+
+Casual Male Character — VladPim
+Author: https://sketchfab.com/vladpim
+Source: https://sketchfab.com/3d-models/casual-male-character-6e68044877804a219791fe5b30a9a9c5
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+File: models/casual_male_character.glb
+Game modifications: runtime geometry transform, generated skeletal skin weights, posing and procedural movement. Original GLB unchanged.

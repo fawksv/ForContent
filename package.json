@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/prologue.browser.cjs"
+    "test:browser": "node tests/apartment.browser.cjs",
+    "test:browser:legacy": "node tests/prologue.browser.cjs"
   },
   "dependencies": {
     "three": "^0.180.0"

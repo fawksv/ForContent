@@ -1,0 +1,1049 @@
+{
+  "version": 1,
+  "points": [
+    {
+      "id": "surface:Mesa_Madera1_0",
+      "room": "upper_lounge",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        7.230752563564103,
+        4.271008356116801,
+        8.505280601594086
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Mesa_Madera1_0"
+    },
+    {
+      "id": "surface:Mesa001_Madera1_0",
+      "room": "upper_room",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        12.879983182449461,
+        4.428589454005817,
+        6.821367085301366
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Mesa001_Madera1_0"
+    },
+    {
+      "id": "surface:Mesa002_Madera1_0",
+      "room": "ground_hall",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        7.230960810003442,
+        0.9056141468451787,
+        6.574145926668663
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Mesa002_Madera1_0"
+    },
+    {
+      "id": "surface:Mesa003_Madera1_0",
+      "room": "living",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        14.593485673039318,
+        0.5909258791106856,
+        8.598730936866996
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Mesa003_Madera1_0"
+    },
+    {
+      "id": "surface:Mesa007_Madera1_0",
+      "room": "storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -9.783868164794356,
+        0.5909243581730462,
+        -0.736717754153884
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Mesa007_Madera1_0"
+    },
+    {
+      "id": "surface:Mesa010_Madera1_0",
+      "room": "upper_room",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        17.167059970004374,
+        4.328038697379541,
+        6.937361491113273
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Mesa010_Madera1_0"
+    },
+    {
+      "id": "surface:Mesa013_Cuar2001_0",
+      "room": "kitchen",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        5.26267298319497,
+        1.1780047557437723,
+        -2.1070417276918434
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Mesa013_Cuar2001_0"
+    },
+    {
+      "id": "surface:Caja_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -7.051719304518264,
+        3.996468390151439,
+        0.2151342061536916
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja_Carton_0"
+    },
+    {
+      "id": "surface:Caja001_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        0.7819146663268193,
+        4.483450987200308,
+        0.3614423010864592
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja001_Carton_0"
+    },
+    {
+      "id": "surface:Caja002_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        0.22551194071629305,
+        4.437536710529065,
+        -0.13438749226159252
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja002_Carton_0"
+    },
+    {
+      "id": "surface:Caja004_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        0.172447452351488,
+        3.996468206783412,
+        0.3763660990413106
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja004_Carton_0"
+    },
+    {
+      "id": "surface:Caja007_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -1.6028038606104063,
+        4.483450966065665,
+        0.15781330053679887
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja007_Carton_0"
+    },
+    {
+      "id": "surface:Caja008_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -3.5893559660099026,
+        3.9964681805159312,
+        0.21513745348868718
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja008_Carton_0"
+    },
+    {
+      "id": "surface:Caja009_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        0.9203724162634699,
+        4.515425838154861,
+        -0.3611661701442248
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja009_Carton_0"
+    },
+    {
+      "id": "surface:Caja010_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -4.828599672338923,
+        3.9964680028787924,
+        0.21515014645329456
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja010_Carton_0"
+    },
+    {
+      "id": "surface:Caja011_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -8.648099876529491,
+        4.483450966065665,
+        0.15781330053679887
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja011_Carton_0"
+    },
+    {
+      "id": "surface:Caja012_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -10.076592183499674,
+        3.9964680874229517,
+        -0.35626318127542556
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja012_Carton_0"
+    },
+    {
+      "id": "surface:Caja013_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -11.404738889556056,
+        3.996467992522547,
+        0.15158396301066213
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja013_Carton_0"
+    },
+    {
+      "id": "surface:Caja014_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -12.676436918430241,
+        3.996468390151439,
+        0.2151342061536916
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja014_Carton_0"
+    },
+    {
+      "id": "surface:Caja015_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -14.048302582344153,
+        3.996467992522547,
+        0.15158396301066213
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja015_Carton_0"
+    },
+    {
+      "id": "surface:Caja016_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -14.732849341958897,
+        4.927957115134308,
+        0.2151342061536916
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja016_Carton_0"
+    },
+    {
+      "id": "surface:Caja017_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -15.026428451669716,
+        4.915984990757269,
+        2.660369746795903
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja017_Carton_0"
+    },
+    {
+      "id": "surface:Caja018_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -15.196243445552206,
+        4.515427615374152,
+        4.096292140768623
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja018_Carton_0"
+    },
+    {
+      "id": "surface:Caja019_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -15.155020352616098,
+        4.915985579958131,
+        6.276858844722863
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja019_Carton_0"
+    },
+    {
+      "id": "surface:Caja020_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -8.648099876529491,
+        3.996468606357173,
+        3.6544309117033347
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja020_Carton_0"
+    },
+    {
+      "id": "surface:Caja021_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -10.076592183499674,
+        4.437537736842426,
+        2.8603725981412946
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja021_Carton_0"
+    },
+    {
+      "id": "surface:Caja022_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -11.440269966521615,
+        4.941550885635539,
+        4.218459160660983
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja022_Carton_0"
+    },
+    {
+      "id": "surface:Caja023_Carton_0",
+      "room": "upper_storage",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        -11.458262432231614,
+        3.9964689060723164,
+        5.494069343305166
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja023_Carton_0"
+    },
+    {
+      "id": "surface:Caja029_Carton_0",
+      "room": "ground_hall",
+      "type": "random",
+      "pool": "supplies",
+      "allowedTypes": [
+        "ammo",
+        "medkit",
+        null
+      ],
+      "weights": [
+        {
+          "item": "ammo",
+          "weight": 4
+        },
+        {
+          "item": "medkit",
+          "weight": 3
+        },
+        {
+          "item": null,
+          "weight": 1
+        }
+      ],
+      "position": [
+        7.059901954811625,
+        1.3769689236226828,
+        2.8627978389371522
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "surface": "Caja029_Carton_0"
+    }
+  ]
+}

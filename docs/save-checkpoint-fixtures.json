@@ -1,0 +1,1433 @@
+{
+  "CP00": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:52.767Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP00",
+    "progress": {
+      "scene": "rental",
+      "stage": "seated",
+      "checkpoint": "seated",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00"
+      ],
+      "equipment": [],
+      "readInfo": [],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "check_phone",
+        "progress": {}
+      },
+      "phone": {
+        "signal": true,
+        "messages": []
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": []
+      },
+      "playerState": {
+        "health": null,
+        "weapon": null,
+        "ammo": null
+      },
+      "otherworld": null,
+      "monsters": null,
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "resume": {
+        "stage": "seated",
+        "position": [
+          -0.47,
+          0.68,
+          1.54
+        ],
+        "yaw": -0.5229739836184769,
+        "pitch": -0.6540146612012117,
+        "world": "imported",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "bedroomDoor",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "bathDoor",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "hallDoor",
+            "angle": 1.5707963267948966,
+            "target": 1.5707963267948966
+          },
+          {
+            "id": "showerDoor",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "4aaac6fc"
+  },
+  "CP01": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:52.782Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP01",
+    "progress": {
+      "scene": "rental",
+      "stage": "rental_free",
+      "checkpoint": "stood",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00",
+        "team_messages",
+        "stood",
+        "checkpoint:CP01"
+      ],
+      "equipment": [],
+      "readInfo": [],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "check_phone",
+        "progress": {}
+      },
+      "phone": {
+        "signal": true,
+        "messages": []
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": []
+      },
+      "playerState": {
+        "health": null,
+        "weapon": null,
+        "ammo": null
+      },
+      "otherworld": null,
+      "monsters": null,
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "resume": {
+        "stage": "rental_free",
+        "position": [
+          -0.85,
+          1.65,
+          2.05
+        ],
+        "yaw": -0.5229739836184769,
+        "pitch": 0,
+        "world": "imported",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "bedroomDoor",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "bathDoor",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "hallDoor",
+            "angle": 1.5707963267948966,
+            "target": 1.5707963267948966
+          },
+          {
+            "id": "showerDoor",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "53597941"
+  },
+  "CP02": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:52.792Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP02",
+    "progress": {
+      "scene": "rental",
+      "stage": "phone_done",
+      "checkpoint": "phone_done",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00",
+        "team_messages",
+        "stood",
+        "checkpoint:CP01",
+        "phone_done",
+        "checkpoint:CP02"
+      ],
+      "equipment": [],
+      "readInfo": [
+        "wife_messages",
+        "landlord_messages"
+      ],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "leave_apartment",
+        "progress": {}
+      },
+      "phone": {
+        "signal": true,
+        "messages": [
+          {
+            "sender": "妻子",
+            "text": "你什么时候能把钱打过来？",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "孩子这个月学校又要买学习资料，还有之前没交的费用。",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "你那边到底怎么样了？",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "房租已经逾期了，请尽快把欠款处理一下。",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "我不能一直等下去。",
+            "status": "received"
+          }
+        ]
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": []
+      },
+      "playerState": {
+        "health": null,
+        "weapon": null,
+        "ammo": null
+      },
+      "otherworld": null,
+      "monsters": null,
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "resume": {
+        "stage": "phone_done",
+        "position": [
+          -0.85,
+          1.65,
+          2.05
+        ],
+        "yaw": -0.5229739836184769,
+        "pitch": 0,
+        "world": "imported",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "bedroomDoor",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "bathDoor",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "hallDoor",
+            "angle": 1.5707963267948966,
+            "target": 1.5707963267948966
+          },
+          {
+            "id": "showerDoor",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "bd3cb949"
+  },
+  "CP03": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:53.288Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP03",
+    "progress": {
+      "scene": "exterior",
+      "stage": "exterior_arrival",
+      "checkpoint": "exterior_arrival",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00",
+        "team_messages",
+        "stood",
+        "checkpoint:CP01",
+        "phone_done",
+        "checkpoint:CP02",
+        "checkpoint:CP03"
+      ],
+      "equipment": [],
+      "readInfo": [
+        "wife_messages",
+        "landlord_messages"
+      ],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "meet_team",
+        "progress": {}
+      },
+      "phone": {
+        "signal": true,
+        "messages": [
+          {
+            "sender": "妻子",
+            "text": "你什么时候能把钱打过来？",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "孩子这个月学校又要买学习资料，还有之前没交的费用。",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "你那边到底怎么样了？",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "房租已经逾期了，请尽快把欠款处理一下。",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "我不能一直等下去。",
+            "status": "received"
+          }
+        ]
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": []
+      },
+      "playerState": {
+        "health": null,
+        "weapon": null,
+        "ammo": null
+      },
+      "otherworld": null,
+      "monsters": null,
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "resume": {
+        "stage": "exterior_arrival",
+        "position": [
+          10.95,
+          0.815,
+          17.5
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "world": "imported-house-exterior-v1",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "houseExit",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P001_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P002_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P003_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P004_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P005_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P009_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P010_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P011_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P012_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P013_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "a059c5dd"
+  },
+  "CP04": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:53.314Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP04",
+    "progress": {
+      "scene": "exterior",
+      "stage": "equipped",
+      "checkpoint": "equipped",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00",
+        "team_messages",
+        "stood",
+        "checkpoint:CP01",
+        "phone_done",
+        "checkpoint:CP02",
+        "checkpoint:CP03",
+        "equipment_received",
+        "checkpoint:CP04"
+      ],
+      "equipment": [
+        "camera",
+        "radio"
+      ],
+      "readInfo": [
+        "wife_messages",
+        "landlord_messages"
+      ],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "enter_house",
+        "progress": {}
+      },
+      "phone": {
+        "signal": true,
+        "messages": [
+          {
+            "sender": "妻子",
+            "text": "你什么时候能把钱打过来？",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "孩子这个月学校又要买学习资料，还有之前没交的费用。",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "你那边到底怎么样了？",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "房租已经逾期了，请尽快把欠款处理一下。",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "我不能一直等下去。",
+            "status": "received"
+          }
+        ]
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": []
+      },
+      "playerState": {
+        "health": null,
+        "weapon": null,
+        "ammo": null
+      },
+      "otherworld": null,
+      "monsters": null,
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "resume": {
+        "stage": "equipped",
+        "position": [
+          10.95,
+          0.815,
+          17.5
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "world": "imported-house-exterior-v1",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "houseExit",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P001_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P002_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P003_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P004_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P005_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P009_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P010_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P011_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P012_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P013_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "23129028"
+  },
+  "CP05": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:53.595Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP05",
+    "progress": {
+      "scene": "house",
+      "stage": "house_entered",
+      "checkpoint": "house_entered",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00",
+        "team_messages",
+        "stood",
+        "checkpoint:CP01",
+        "phone_done",
+        "checkpoint:CP02",
+        "checkpoint:CP03",
+        "equipment_received",
+        "checkpoint:CP04",
+        "entered_house",
+        "checkpoint:CP05"
+      ],
+      "equipment": [
+        "camera",
+        "radio"
+      ],
+      "readInfo": [
+        "wife_messages",
+        "landlord_messages"
+      ],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "explore_house",
+        "progress": {}
+      },
+      "phone": {
+        "signal": true,
+        "messages": [
+          {
+            "sender": "妻子",
+            "text": "你什么时候能把钱打过来？",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "孩子这个月学校又要买学习资料，还有之前没交的费用。",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "你那边到底怎么样了？",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "房租已经逾期了，请尽快把欠款处理一下。",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "我不能一直等下去。",
+            "status": "received"
+          }
+        ]
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": []
+      },
+      "playerState": {
+        "health": null,
+        "weapon": null,
+        "ammo": null
+      },
+      "otherworld": null,
+      "monsters": null,
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "house": {
+        "phase": "PHASE_1_EXPLORATION",
+        "elapsed": 0,
+        "timerStarted": true,
+        "messageTriggered": false,
+        "chatCompleted": false,
+        "investigationStarted": false,
+        "lightsCompleted": false,
+        "noSignalCompleted": false,
+        "phase2Started": false
+      },
+      "resume": {
+        "stage": "house_entered",
+        "position": [
+          10.95,
+          1.65,
+          8.8
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "world": "imported-house-v1",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "houseExit",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P001_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P002_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P003_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P004_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P005_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P009_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P010_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P011_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P012_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P013_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "9a4ba43a"
+  },
+  "CP06": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:53.606Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP06",
+    "progress": {
+      "scene": "house",
+      "stage": "house_entered",
+      "checkpoint": "house_chat_done",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00",
+        "team_messages",
+        "stood",
+        "checkpoint:CP01",
+        "phone_done",
+        "checkpoint:CP02",
+        "checkpoint:CP03",
+        "equipment_received",
+        "checkpoint:CP04",
+        "entered_house",
+        "checkpoint:CP05",
+        "checkpoint:CP06"
+      ],
+      "equipment": [
+        "camera",
+        "radio"
+      ],
+      "readInfo": [
+        "wife_messages",
+        "landlord_messages"
+      ],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "investigate_ground_light",
+        "progress": {}
+      },
+      "phone": {
+        "signal": true,
+        "messages": [
+          {
+            "sender": "妻子",
+            "text": "你什么时候能把钱打过来？",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "孩子这个月学校又要买学习资料，还有之前没交的费用。",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "你那边到底怎么样了？",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "房租已经逾期了，请尽快把欠款处理一下。",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "我不能一直等下去。",
+            "status": "received"
+          },
+          {
+            "sender": "团队成员",
+            "text": "刚刚我们在外面看到，一楼的灯亮了。",
+            "status": "received"
+          },
+          {
+            "sender": "团队负责人",
+            "text": "你在里面做什么？是你开的灯吗？",
+            "status": "received"
+          },
+          {
+            "sender": "我",
+            "text": "我没有开灯，这里根本没有电。",
+            "monologue": "这里都没有电，怎么可能开灯？",
+            "status": "sent",
+            "failure": null
+          },
+          {
+            "sender": "团队成员",
+            "text": "那是谁开的？你去一楼看看发生了什么。",
+            "status": "received"
+          }
+        ]
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": []
+      },
+      "playerState": {
+        "health": null,
+        "weapon": null,
+        "ammo": null
+      },
+      "otherworld": null,
+      "monsters": null,
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "house": {
+        "phase": "PHASE_1_INVESTIGATION",
+        "elapsed": 60,
+        "timerStarted": true,
+        "messageTriggered": true,
+        "chatCompleted": true,
+        "investigationStarted": true,
+        "lightsCompleted": false,
+        "noSignalCompleted": false,
+        "phase2Started": false
+      },
+      "resume": {
+        "stage": "house_entered",
+        "position": [
+          10.95,
+          1.65,
+          8.8
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "world": "imported-house-v1",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "houseExit",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P001_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P002_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P003_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P004_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P005_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P009_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P010_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P011_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P012_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P013_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "a3b0cab1"
+  },
+  "CP07": {
+    "version": 3,
+    "savedAt": "2026-11-28T15:42:54.755Z",
+    "reason": "checkpoint",
+    "checkpointId": "CP07",
+    "progress": {
+      "scene": "house",
+      "stage": "house_entered",
+      "checkpoint": "otherworld_opened",
+      "phoneElapsed": 0,
+      "phoneRinging": false,
+      "interactions": [],
+      "storyEvents": [
+        "checkpoint:CP00",
+        "team_messages",
+        "stood",
+        "checkpoint:CP01",
+        "phone_done",
+        "checkpoint:CP02",
+        "checkpoint:CP03",
+        "equipment_received",
+        "checkpoint:CP04",
+        "entered_house",
+        "checkpoint:CP05",
+        "checkpoint:CP06",
+        "checkpoint:CP07"
+      ],
+      "equipment": [
+        "camera",
+        "radio"
+      ],
+      "readInfo": [
+        "wife_messages",
+        "landlord_messages"
+      ],
+      "inspectionRecords": {},
+      "toiletUses": 0,
+      "objective": {
+        "id": "investigate_basement",
+        "progress": {}
+      },
+      "phone": {
+        "signal": false,
+        "messages": [
+          {
+            "sender": "妻子",
+            "text": "你什么时候能把钱打过来？",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "孩子这个月学校又要买学习资料，还有之前没交的费用。",
+            "status": "received"
+          },
+          {
+            "sender": "妻子",
+            "text": "你那边到底怎么样了？",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "房租已经逾期了，请尽快把欠款处理一下。",
+            "status": "received"
+          },
+          {
+            "sender": "房东",
+            "text": "我不能一直等下去。",
+            "status": "received"
+          },
+          {
+            "sender": "团队成员",
+            "text": "刚刚我们在外面看到，一楼的灯亮了。",
+            "status": "received"
+          },
+          {
+            "sender": "团队负责人",
+            "text": "你在里面做什么？是你开的灯吗？",
+            "status": "received"
+          },
+          {
+            "sender": "我",
+            "text": "我没有开灯，这里根本没有电。",
+            "monologue": "这里都没有电，怎么可能开灯？",
+            "status": "sent",
+            "failure": null
+          },
+          {
+            "sender": "团队成员",
+            "text": "那是谁开的？你去一楼看看发生了什么。",
+            "status": "received"
+          },
+          {
+            "sender": "我",
+            "text": "你们还在外面吗？刚刚灯又闪了。",
+            "status": "failed",
+            "failure": "NO_SIGNAL"
+          }
+        ]
+      },
+      "inventory": {
+        "pickedUp": [],
+        "backpack": [],
+        "ammo": 0
+      },
+      "playerState": {
+        "health": 100,
+        "stamina": 100,
+        "weapon": null,
+        "ammo": {
+          "loaded": 0,
+          "reserve": 0
+        }
+      },
+      "otherworld": null,
+      "monsters": {},
+      "ritual": {
+        "items": [],
+        "progress": null
+      },
+      "house": {
+        "phase": "PHASE_2_OTHERWORLD",
+        "elapsed": 60,
+        "timerStarted": true,
+        "messageTriggered": true,
+        "chatCompleted": true,
+        "investigationStarted": true,
+        "lightsCompleted": true,
+        "noSignalCompleted": true,
+        "phase2Started": true
+      },
+      "survival": {
+        "version": 2,
+        "spawns": {
+          "entry-aid": {
+            "id": "entry-aid",
+            "room": "ground_hall",
+            "type": "random",
+            "pool": "medical",
+            "allowedTypes": [
+              "medkit",
+              "ammo"
+            ],
+            "position": [
+              8.1,
+              0.91,
+              7.9
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "surface": "Mesa.002_Madera1_0",
+            "weights": [
+              {
+                "item": "medkit",
+                "weight": 3
+              },
+              {
+                "item": "ammo",
+                "weight": 1
+              }
+            ],
+            "item": "ammo",
+            "status": "available",
+            "instanceId": null,
+            "remaining": 10,
+            "replacements": 0
+          },
+          "hall-pistol": {
+            "id": "hall-pistol",
+            "room": "ground_hall",
+            "type": "random",
+            "pool": "firearm",
+            "allowedTypes": [
+              "pistol"
+            ],
+            "position": [
+              7.25,
+              0.91,
+              7.9
+            ],
+            "rotation": [
+              0,
+              1.57,
+              0
+            ],
+            "surface": "Mesa.002_Madera1_0",
+            "weights": [
+              {
+                "item": "pistol",
+                "weight": 1
+              }
+            ],
+            "item": "pistol",
+            "status": "available",
+            "instanceId": "weapon:hall-pistol",
+            "remaining": 0,
+            "replacements": 0
+          },
+          "kitchen-knife": {
+            "id": "kitchen-knife",
+            "room": "kitchen",
+            "type": "random",
+            "pool": "melee",
+            "allowedTypes": [
+              "knife",
+              "crowbar"
+            ],
+            "guarantee": "melee",
+            "position": [
+              5.2,
+              1.18,
+              -1.4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "surface": "Mesa.013_Cuar2.001_0",
+            "weights": [
+              {
+                "item": "crowbar",
+                "weight": 1
+              },
+              {
+                "item": "knife",
+                "weight": 1
+              }
+            ],
+            "item": "crowbar",
+            "status": "available",
+            "instanceId": "weapon:kitchen-knife",
+            "remaining": 0,
+            "replacements": 0
+          },
+          "dining-crowbar": {
+            "id": "dining-crowbar",
+            "room": "living",
+            "type": "random",
+            "pool": "melee",
+            "allowedTypes": [
+              "knife",
+              "crowbar"
+            ],
+            "position": [
+              14.1,
+              0.6,
+              8.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "surface": "Mesa.003_Madera1_0",
+            "weights": [
+              {
+                "item": "crowbar",
+                "weight": 1
+              },
+              {
+                "item": "knife",
+                "weight": 1
+              }
+            ],
+            "item": "crowbar",
+            "status": "available",
+            "instanceId": "weapon:dining-crowbar",
+            "remaining": 0,
+            "replacements": 0
+          },
+          "test-quest": {
+            "id": "test-quest",
+            "room": "living",
+            "type": "story",
+            "item": "ritual",
+            "pool": "quest",
+            "allowedTypes": [
+              "ritual"
+            ],
+            "position": [
+              13.6,
+              0.6,
+              8.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "surface": "Mesa.003_Madera1_0",
+            "weights": [
+              {
+                "item": "ritual",
+                "weight": 1
+              }
+            ],
+            "status": "available",
+            "instanceId": null,
+            "remaining": 0,
+            "replacements": 0
+          },
+          "living-supply": {
+            "id": "living-supply",
+            "room": "living",
+            "type": "random",
+            "pool": "supplies",
+            "allowedTypes": [
+              "ammo",
+              "medkit",
+              null
+            ],
+            "position": [
+              14.65,
+              0.6,
+              8.7
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "surface": "Mesa.003_Madera1_0",
+            "weights": [
+              {
+                "item": "ammo",
+                "weight": 3
+              },
+              {
+                "item": "medkit",
+                "weight": 2
+              },
+              {
+                "item": null,
+                "weight": 1
+              }
+            ],
+            "item": "ammo",
+            "status": "available",
+            "instanceId": null,
+            "remaining": 10,
+            "replacements": 0
+          }
+        },
+        "inventory": [],
+        "weapon": null,
+        "instances": {
+          "weapon:hall-pistol": {
+            "instanceId": "weapon:hall-pistol",
+            "id": "pistol",
+            "loaded": 12
+          },
+          "weapon:kitchen-knife": {
+            "instanceId": "weapon:kitchen-knife",
+            "id": "crowbar",
+            "loaded": 0
+          },
+          "weapon:dining-crowbar": {
+            "instanceId": "weapon:dining-crowbar",
+            "id": "crowbar",
+            "loaded": 0
+          }
+        },
+        "health": 100,
+        "stamina": 100,
+        "regenWait": 0,
+        "ammo": 0,
+        "space": {
+          "basementEncounterCompleted": false,
+          "connections": [],
+          "lastSeen": null,
+          "closet": null
+        }
+      },
+      "resume": {
+        "stage": "house_entered",
+        "position": [
+          3.5,
+          1.65,
+          3.1
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "world": "imported-house-v1",
+        "devices": {
+          "cameraView": false,
+          "recordingTime": 0
+        },
+        "doors": [
+          {
+            "id": "houseExit",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P001_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P002_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P003_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P004_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P005_Madera6_0Door",
+            "angle": -1.5707963267948966,
+            "target": -1.5707963267948966
+          },
+          {
+            "id": "Marco_P009_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P010_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P011_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P012_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          },
+          {
+            "id": "Marco_P013_Madera6_0Door",
+            "angle": 0,
+            "target": 0
+          }
+        ]
+      }
+    },
+    "integrity": "50eda46b"
+  }
+}

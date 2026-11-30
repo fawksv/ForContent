@@ -1,0 +1,111 @@
+后续更正：本文件为上一轮记录。最新以 SAVE_UPGRADE.txt 为准；新增马桶已删除，手电已完全移除，外部使用同一GLB，聊天改为从上往下，地下室入口与镜头已修正。
+
+《节目效果》V0.2.0 交付记录
+日期：2026-11-28
+
+最终范围（包含本次聊天中的后续更正）
+保留 abandoned_house.glb 原户型、原材质和家具；街区、道路、树木和车辆作为模型原有背景保留，不拆分或编辑街区。
+不要求新增客房、儿童房，不新增床具、玩具、浴缸、家庭照或仪式桌。最终仅复用原模型马桶，在现有二楼卫生间增加一件马桶。
+左下角生命条不显示“生命值”三个字，仅显示条形状态。
+没有开发怪物、战斗、随机房门传送、仪式解谜或结局。
+
+设计依据
+已通过 Notion 连接读取 FC-22《凶宅内探索》和 FC-5《凶宅地图｜两层楼与地下室》。本次用户消息及后续更正优先于旧地图要求。
+FC-22: https://app.notion.com/p/42625cb8562880bea985facb1371bad5
+FC-5: https://app.notion.com/p/42625cb8562881c7b2ecd1114df23270
+
+模型分析
+原文件 public/assets/models/abandoned_house.glb：10,087,760 字节。
+SHA256：eeb4deb96a08cc137ace2672a0ee1cf8df2530bda0333c3a8dd08661be9dd03f，分析与交付前核对一致；原文件未被改写。
+1,697 节点，941 网格，69,556 三角面，77 材质，74 张内嵌贴图；bufferView 范围检查没有越界。
+包含 Sketchfab_model / Abandoned_House.fbx / RootNode 层级、住宅、家具、厨卫、灯具、门框、门窗、地下室、街区及车辆。完整节点层级、材质名及逐网格边界见 house-model-analysis.json；可用 node tools/analyze-house.mjs 重新生成。
+GLB 经已有节点变换后 +Y 向上，保持比例1；原门约0.96米宽、2.13米高，适合米制玩家。仅给整个素材根节点平移 [39.43, 0.19, 128] 对齐游戏坐标。
+完整素材范围约558×558米，包含大量远景，不能按完整包围盒缩放住宅。房屋本体约36×23米。地面约0，二楼约3.57，地下室约-3.585。
+地下室确有原模型地板 Piso_Sotano、地下结构及可通行楼梯；不需要另找模型或程序生成地下室。
+家具、灯具、门框、窗户、厨卫多为独立对象；住宅墙体、楼板、屋顶部分按材质合并。只对7件建筑网格按大面积共面表面作运行时分组，共165组，保留每个三角面、UV和原材质。家具不作全面碎片化拆分，原文件不变。
+最终844个可选组件；凶宅静态碰撞网格约45,996三角面，含新增马桶；房门使用动态碰撞。
+未发现阻断必要路线的缺面或贴图加载错误；这不是对所有不可见表面的封闭性或流形完整性认证。源模型包含破败、蛛网等原有视觉效果和部分编码异常的节点名，稳定编辑键使用网格索引与名称组合。
+
+新旧布局差异
+旧灰盒：规则24×22米、对称走廊、固定三卧两卫，右侧上楼、左侧下地下室。
+新模型：约36×23米，非对称原户型，保留源模型卧室、起居区、厨房、厨卫和地下室；不再强制补齐旧客房和儿童房。二楼部分区域用 upper_lounge / upper_room 描述；原有卫生间的入口关系保留，不重造独卫墙体。
+沿用模型原有两条楼层连接，重新配置出生点、门框对应的门轴、楼层地面及家具碰撞。地下室原家具与储藏区保留；ritual 仅保留逻辑区域和后续接口，没有新增仪式玩法或占位家具。
+16个逻辑区域均通过碰撞寻路覆盖；逻辑矩形用于房间识别，不代表每个区域都是独立封闭房间。每区计算一个通过地面和碰撞检查的安全落点，用于后续接口。
+
+场景与编辑
+GLTFLoader 加载模型；普通室内发光材质初始关闭，月光与适度环境照明保留。手电依附第一人称摄像机，默认F并可在设置改绑。
+原正门网格和材质保留，11个室内门洞补充可旋转门扇；宽阔开放式门洞不强加门扇。
+复用现有 Door、Player、CameraRig、ControlGate、Timeline、PhoneNotifications、UI、存档及物品检视系统。
+项目原先没有独立关卡编辑器。新加轻量开发组件面板，F4打开，可列表选中或在画面中点选，修改局部位置、旋转、缩放、显隐、碰撞、组件表面交互JSON，以及调查触发区域/观察点/速度/停留时间/灯具。
+保存通过仅开发服务注册的 POST /__dev/house-edits 写入 public/assets/house-overrides.json，正式游戏加载同一配置。
+F3显示三角碰撞、房间和剧情触发球，调试信息显示房间ID、玩家坐标、阶段和计时。?debug=1的开发环境另提供入屋、重置、跳过等待、触发消息、触发异常及第二阶段按钮。生产版本无入口，即使URL含debug参数也不会暴露调试对象。
+
+第一阶段及过渡
+进入凶宅、加载和入场过渡完成并获得控制权后才启动60秒计时；只启动一次，不依赖地下室或楼层。
+暂停、设置、失焦和加载不计时；普通探索、摄像机使用和检视继续计时。墙钟经过时间独立于镜头动画的dt限制。
+计时完成只标记消息并排队；互斥交互结束后播放提示音，显示当前实际绑定键的提示，等待主动查看手机。
+群聊文本独立配置；使用原手机外观及通知消息组件，增加已解锁群聊样式和程序举放动画。
+群聊结束更新一楼调查目标；箭头根据所在楼层指向回程楼梯或实际调查区。每帧检查区域，因此提前到达不会漏触发。
+灯具闪两次，锁住移动与视角；四元数平滑转向地下室入口、停留、返回原方向；然后自动举起无信号手机。
+本地消息传输层 PhoneMessaging 的离线状态使发送返回 failed / NO_SIGNAL，界面据此显示真实失败状态；没有外部网络服务依赖。
+演出完整结束后还原玩家视角、控制、摄像机举放状态及此前录制时长。
+第一阶段正门关闭并有4秒独白冷却；第二阶段移除此独白限制，交给 otherworld:door 事件接口，暂不实现随机传送。
+全局state.house阶段为 PHASE_1_EXPLORATION / PHASE_1_INVESTIGATION / PHASE_TRANSITION / PHASE_2_OTHERWORLD。
+第二阶段显示无文字血条、空武器圆圈与×/×，解锁已有背包外壳，更新地下室调查目标。otherworld:monsters-ready / otherworld:doors-ready 仅为扩展事件，不生成正式怪物。
+音频继续使用既有 AudioSystem；环境风、木板脚步、家具异响和门声的资源位置在 HOUSE_STORY.audio 中预留，未补造完整环境音资源。
+
+存档
+沿用 for-content.progress.v2，新增 house 字段记录阶段、累计时间及各一次性剧情完成标记。位置快照另存摄像机举放、录制时长和手电开关。
+旧v2凶宅存档没有house字段时按第一阶段初始化；旧灰盒位置因assetMode不匹配回退新模型出生点。
+中途演出存档读取归一到稳定调查状态，已完成灯光不重播，未完成无信号部分可继续；输入锁不序列化，不会从永久锁定状态恢复。
+已完成群聊、无信号和第二阶段标记均保留；正常自动保存只在安全状态写入。
+
+验证环境和结果
+Windows、本机Chrome、Three.js/Vite、Playwright。Browser插件未安装，使用项目已有Playwright。主要画面1280×800，生产设置另验390×844。
+npm test：38/38通过，含旧有34项与新增4项阶段/消息/多层碰撞/拆分保真测试。
+npm run build：通过；Three.js现有大包体积提示仍存在，不是构建失败。
+node tests/house-assets.browser.cjs：通过；实际GLB材质加载、调查灯具存在、16个安全落点、16区可达、约15,761可达采样点，二楼和地下室从出生点连通。
+node tests/house-interactions.browser.cjs：通过；12处门使用普通交互射线，正门限制、室内开门动画、群聊及发送失败画面，无页面或console错误。
+node tests/house-story.browser.cjs：通过；24项剧情状态检查及编辑器打开，包括计时等待控制、通知排队、改键群聊、提前到达、摄像机恢复、精确回转、无信号传输失败、无文字血条、背包解锁、完成事件不重播与中途存档稳定恢复。
+node tests/house-timer.browser.cjs：通过；在一楼、二楼、地下室分别把已探索进度置为59.8秒，由实际帧循环跨过60秒，实际Q键提示、按键开手机并完成调查任务更新。完整60秒边界另由确定性时间推进验证。
+node tests/house-editor.browser.cjs：通过；选择新增马桶、修改变换、重建碰撞、写入项目JSON、重新加载读取；实际暂停和设置期间计时不增长。测试后恢复原关卡配置。
+node tests/house-production.browser.cjs：通过；生产页面身份、非空画面、没有debug入口和window.__game、窄屏设置、无console/page错误。
+GAME_URL=http://127.0.0.1:5174/?debug=1 node tests/autosave.browser.cjs：通过；公寓与新凶宅快照、暂停排除、保存延后、朝向/位置/门恢复。
+同地址 node tests/documents.browser.cjs：通过；原新闻账单检视、拖动缩放、阅读、暂停返回和手机尺寸回归。
+同地址 node tests/apartment.browser.cjs：通过；主菜单、公寓资源/房间/门/水与马桶交互、原真实40秒通知、手机、读档、外部团队对话、入屋过渡；零浏览器错误。
+
+本轮文件清单（不把任务开始前已有未提交改动归入本轮）
+新增：
+ src/scenes/imported-house.js：新凶宅模型、门、楼层、材质灯光、调试及安全落点。
+ src/scenes/house-collision.js：跨楼层三角空间索引和地面/身体碰撞。
+ src/scenes/house-components.js：有范围的建筑共面表面拆分。
+ src/scenes/house-editor.js：轻量组件编辑及配置加载。
+ src/scenes/house-props.js：仅复用原模型增加一个马桶。
+ src/story/house-config.js：区域ID、剧情文本/演出配置、阶段及存档归一化。
+ src/story/house-controller.js：第一阶段完整剧情与第二阶段入口。
+ src/ui/phone-messaging.js：可扩展消息在线/离线传输状态。
+ public/assets/house-overrides.json：正式游戏读取的组件配置。
+ tools/analyze-house.mjs、docs/house-model-analysis.json：原始模型分析工具及结果。
+ tests/house-phase.test.js、house-assets.browser.cjs、house-interactions.browser.cjs、house-story.browser.cjs、house-timer.browser.cjs、house-editor.browser.cjs、house-production.browser.cjs。
+ docs/HOUSE_V020.txt 及 house-initial / house-phase2 / house-editor / house-chat / house-no-signal / house-production-menu PNG证据。
+修改：
+ src/main.js：集成阶段、计时、设备保存、手电、背包及开发入口。
+ src/scenes/prologue-world.js：凶宅切换至新模型；公寓路线保留。
+ src/story/controller.js：入屋开始第一阶段。
+ src/core/save.js：新增house剧情状态的兼容验证。
+ src/core/settings.js：手电绑定及冲突检查。
+ src/core/input.js：编辑器表单输入兼容。
+ src/interaction/interaction.js：正门交互交给阶段逻辑。
+ index.html、src/style.css：任务、群聊、无文字血条/武器HUD与编辑器样式。
+ vite.config.js：仅开发环境的关卡配置保存接口。
+ tests/autosave.browser.cjs：新凶宅异步加载完成后再验证快照，使用室内门验证恢复。
+ README.md、GAME_DESIGN.md：当前范围和后续更正确认。
+原始GLB、原灰盒house.js、Player、CameraRig、物品检视核心和公寓模型未因本轮被覆盖。
+
+仍需注意
+建筑共面表面仍可能包含同平面上的多个片段；此编辑器是轻量数值/选择面板，没有完整Blender级拓扑编辑、撤销栈或通用导航烘焙。
+任意移动墙、楼板或家具仍可能造成人为不可达；编辑后需要重新跑可达性测试。安全落点在场景加载时计算，编辑后的最终值在重新加载时重算。
+源模型所有不可见面未作穷尽人工检查；低端GPU上的长期性能、跨浏览器表现尚未专门验收。
+没有第一人称手臂动画素材，继续使用既有程序化摄像机动画及新手机举放动画。
+第二阶段只到HUD、背包状态和扩展接口；怪物、随机门、战斗、物品数值、仪式与结局需下一轮策划。
+如需在应用内浏览器完成后续视觉验收，可安装Browser插件；当前验证使用已有Playwright。

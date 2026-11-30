@@ -1,0 +1,8 @@
+Weapon and prop model credits (from the original GLB asset.extras metadata)
+
+9mm Pistol — TORI106
+Author: https://sketchfab.com/TORI106
+Source: https://sketchfab.com/3d-models/9mm-pistol-43bc09f5aace4346a8a2b6e1580fc03f
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+File: models/9mm_pistol.glb
+Game modifications: runtime size normalization, viewmodel and world-pickup orientation. Original GLB unchanged.

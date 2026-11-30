@@ -1,0 +1,1733 @@
+{
+  "assets": [
+    {
+      "name": "walker",
+      "bounds": [
+        [
+          -0.5335214840203132,
+          -2.8930036171944975e-8,
+          -0.2388949319549436
+        ],
+        [
+          0.5335215690881174,
+          1.8500001967642965,
+          0.2388951496853431
+        ]
+      ],
+      "clips": []
+    },
+    {
+      "name": "hugger",
+      "bounds": [
+        [
+          -0.2503982505949186,
+          -6.352567387203223e-8,
+          -0.2131299910183174
+        ],
+        [
+          0.25039810278189417,
+          1.0999999910548395,
+          0.21312997501010406
+        ]
+      ],
+      "clips": [
+        {
+          "name": "Armature|RunFast|baselayer",
+          "tracks": [
+            "GLTF_created_0_rootJoint.position",
+            "GLTF_created_0_rootJoint.quaternion",
+            "GLTF_created_0_rootJoint.scale",
+            "Hips_23.position",
+            "Hips_23.quaternion",
+            "Hips_23.scale",
+            "LeftUpLeg_3.position",
+            "LeftUpLeg_3.quaternion",
+            "LeftUpLeg_3.scale",
+            "LeftLeg_2.position",
+            "LeftLeg_2.quaternion",
+            "LeftLeg_2.scale",
+            "LeftFoot_1.position",
+            "LeftFoot_1.quaternion",
+            "LeftFoot_1.scale",
+            "LeftToeBase_0.position",
+            "LeftToeBase_0.quaternion",
+            "LeftToeBase_0.scale",
+            "RightUpLeg_7.position",
+            "RightUpLeg_7.quaternion",
+            "RightUpLeg_7.scale",
+            "RightLeg_6.position",
+            "RightLeg_6.quaternion",
+            "RightLeg_6.scale",
+            "RightFoot_5.position",
+            "RightFoot_5.quaternion",
+            "RightFoot_5.scale",
+            "RightToeBase_4.position",
+            "RightToeBase_4.quaternion",
+            "RightToeBase_4.scale",
+            "Spine02_22.position",
+            "Spine02_22.quaternion",
+            "Spine02_22.scale",
+            "Spine01_21.position",
+            "Spine01_21.quaternion",
+            "Spine01_21.scale",
+            "Spine_20.position",
+            "Spine_20.quaternion",
+            "Spine_20.scale",
+            "LeftShoulder_11.position",
+            "LeftShoulder_11.quaternion",
+            "LeftShoulder_11.scale",
+            "LeftArm_10.position",
+            "LeftArm_10.quaternion",
+            "LeftArm_10.scale",
+            "LeftForeArm_9.position",
+            "LeftForeArm_9.quaternion",
+            "LeftForeArm_9.scale",
+            "LeftHand_8.position",
+            "LeftHand_8.quaternion",
+            "LeftHand_8.scale",
+            "RightShoulder_15.position",
+            "RightShoulder_15.quaternion",
+            "RightShoulder_15.scale",
+            "RightArm_14.position",
+            "RightArm_14.quaternion",
+            "RightArm_14.scale",
+            "RightForeArm_13.position",
+            "RightForeArm_13.quaternion",
+            "RightForeArm_13.scale",
+            "RightHand_12.position",
+            "RightHand_12.quaternion",
+            "RightHand_12.scale",
+            "neck_19.position",
+            "neck_19.quaternion",
+            "neck_19.scale",
+            "Head_18.position",
+            "Head_18.quaternion",
+            "Head_18.scale",
+            "head_end_16.position",
+            "head_end_16.quaternion",
+            "head_end_16.scale",
+            "headfront_17.position",
+            "headfront_17.quaternion",
+            "headfront_17.scale"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keeper",
+      "bounds": [
+        [
+          -0.4781847596168518,
+          0,
+          -0.3671388030052185
+        ],
+        [
+          0.4781847596168518,
+          1.9000000953674316,
+          0.3671388328075409
+        ]
+      ],
+      "clips": []
+    }
+  ],
+  "logic": {
+    "version": 1,
+    "rooms": [
+      {
+        "id": "entry",
+        "name": "玄关",
+        "floor": 0,
+        "x": 10.95,
+        "z": 8.8,
+        "w": 2.8,
+        "d": 2.3
+      },
+      {
+        "id": "kitchen",
+        "name": "厨房",
+        "floor": 0,
+        "x": 4,
+        "z": -2.3,
+        "w": 3.7,
+        "d": 6
+      },
+      {
+        "id": "storage",
+        "name": "储物间",
+        "floor": 0,
+        "x": -11,
+        "z": 0,
+        "w": 6,
+        "d": 4
+      },
+      {
+        "id": "ground_bath",
+        "name": "一楼卫生间",
+        "floor": 0,
+        "x": -7,
+        "z": 0,
+        "w": 3,
+        "d": 4.8
+      },
+      {
+        "id": "dining",
+        "name": "餐厅",
+        "floor": 0,
+        "x": -4,
+        "z": 4.5,
+        "w": 8,
+        "d": 4
+      },
+      {
+        "id": "living",
+        "name": "客厅",
+        "floor": 0,
+        "x": 14,
+        "z": 6.7,
+        "w": 6,
+        "d": 5
+      },
+      {
+        "id": "ground_hall",
+        "name": "一楼走廊",
+        "floor": 0,
+        "x": 7.2,
+        "z": 2,
+        "w": 5.5,
+        "d": 15
+      },
+      {
+        "id": "ensuite",
+        "name": "二楼卫生间",
+        "floor": 3.57,
+        "x": 7.3,
+        "z": -8.6,
+        "w": 5.3,
+        "d": 2.8
+      },
+      {
+        "id": "master",
+        "name": "主卧",
+        "floor": 3.57,
+        "x": 7,
+        "z": -3,
+        "w": 5.5,
+        "d": 7
+      },
+      {
+        "id": "upper_east_hall",
+        "name": "二楼东侧走廊",
+        "floor": 3.57,
+        "x": 15.2,
+        "z": 1.8,
+        "w": 4.7,
+        "d": 3.8
+      },
+      {
+        "id": "upper_lounge",
+        "name": "二楼起居区",
+        "floor": 3.57,
+        "x": 7,
+        "z": 7,
+        "w": 5.5,
+        "d": 6
+      },
+      {
+        "id": "upper_room",
+        "name": "二楼房间",
+        "floor": 3.57,
+        "x": 14,
+        "z": 7,
+        "w": 6.2,
+        "d": 6
+      },
+      {
+        "id": "upper_hall",
+        "name": "二楼走廊",
+        "floor": 3.57,
+        "x": 3.1,
+        "z": -2,
+        "w": 2,
+        "d": 16
+      },
+      {
+        "id": "ritual",
+        "name": "仪式区",
+        "floor": -3.585,
+        "x": 12,
+        "z": -2,
+        "w": 9,
+        "d": 10
+      },
+      {
+        "id": "old_furniture",
+        "name": "旧家具区",
+        "floor": -3.585,
+        "x": 7,
+        "z": 6,
+        "w": 6,
+        "d": 6
+      },
+      {
+        "id": "basement_storage",
+        "name": "地下储藏区",
+        "floor": -3.585,
+        "x": 9,
+        "z": -1,
+        "w": 13,
+        "d": 16
+      }
+    ],
+    "doorTriggers": [
+      {
+        "id": "trigger:houseExit",
+        "room": "entry",
+        "targetRoom": "living",
+        "door": "houseExit",
+        "position": [
+          10.918617482708681,
+          1.6287826026225973,
+          10.035511432444174
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": false
+      },
+      {
+        "id": "trigger:Marco_P_Madera6_0Door",
+        "room": "upper_east_hall",
+        "targetRoom": "master",
+        "door": "Marco_P_Madera6_0Door",
+        "position": [
+          11.469765345452092,
+          5.216657926902997,
+          0.5178635858478728
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P001_Madera6_0Door",
+        "room": "basement_storage",
+        "targetRoom": "old_furniture",
+        "door": "Marco_P001_Madera6_0Door",
+        "position": [
+          3.593132851304337,
+          -1.9442193440869189,
+          0.6816986243839389
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P002_Madera6_0Door",
+        "room": "upper_hall",
+        "targetRoom": "master",
+        "door": "Marco_P002_Madera6_0Door",
+        "position": [
+          2.618237742873137,
+          5.216658015422098,
+          1.015293301307111
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P003_Madera6_0Door",
+        "room": "ensuite",
+        "targetRoom": "master",
+        "door": "Marco_P003_Madera6_0Door",
+        "position": [
+          4.868161398638111,
+          5.216656367028612,
+          -9.102473806527406
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P004_Madera6_0Door",
+        "room": "ensuite",
+        "targetRoom": "master",
+        "door": "Marco_P004_Madera6_0Door",
+        "position": [
+          4.868161398638111,
+          5.2166567936214445,
+          -6.484065661928425
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P005_Madera6_0Door",
+        "room": "kitchen",
+        "targetRoom": "ground_hall",
+        "door": "Marco_P005_Madera6_0Door",
+        "position": [
+          4.118391050113891,
+          1.6500217605763723,
+          1.4000015254468707
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P009_Madera6_0Door",
+        "room": "ground_hall",
+        "targetRoom": "kitchen",
+        "door": "Marco_P009_Madera6_0Door",
+        "position": [
+          4.195596706347194,
+          1.650022113800707,
+          3.5680770385100145
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P010_Madera6_0Door",
+        "room": "ground_bath",
+        "targetRoom": "storage",
+        "door": "Marco_P010_Madera6_0Door",
+        "position": [
+          -8.270914540590809,
+          1.650022223399764,
+          3.790791256872109
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P011_Madera6_0Door",
+        "room": "ground_bath",
+        "targetRoom": "dining",
+        "door": "Marco_P011_Madera6_0Door",
+        "position": [
+          -7.039637229489244,
+          1.6500219926833057,
+          2.420560173417635
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P012_Madera6_0Door",
+        "room": "dining",
+        "targetRoom": "ground_bath",
+        "door": "Marco_P012_Madera6_0Door",
+        "position": [
+          -4.017679899574318,
+          1.6500219926833057,
+          2.420560173417635
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      },
+      {
+        "id": "trigger:Marco_P013_Madera6_0Door",
+        "room": "kitchen",
+        "targetRoom": "ground_hall",
+        "door": "Marco_P013_Madera6_0Door",
+        "position": [
+          10.582877228545854,
+          1.6500208569652464,
+          -4.596324034176765
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.48,
+        "enabled": true
+      }
+    ],
+    "safeLandings": [
+      {
+        "id": "arrival:entry:0",
+        "room": "entry",
+        "position": [
+          10.65,
+          1.6500225550684695,
+          8.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:kitchen:0",
+        "room": "kitchen",
+        "position": [
+          3.85,
+          1.6613201240843047,
+          -2.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:kitchen:1",
+        "room": "kitchen",
+        "position": [
+          5.05,
+          1.6613205150939343,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:storage:0",
+        "room": "storage",
+        "position": [
+          -11.1,
+          1.650021064925713,
+          -0.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:storage:1",
+        "room": "storage",
+        "position": [
+          -9.3,
+          1.6500213581829353,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:storage:2",
+        "room": "storage",
+        "position": [
+          -12.9,
+          1.6500213581829353,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ground_bath:0",
+        "room": "ground_bath",
+        "position": [
+          -6.8,
+          1.6606708081883361,
+          -0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:dining:0",
+        "room": "dining",
+        "position": [
+          -3.9,
+          1.6536756670222925,
+          4.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:dining:1",
+        "room": "dining",
+        "position": [
+          -6.3,
+          1.6500220033326507,
+          5.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:dining:2",
+        "room": "dining",
+        "position": [
+          -1.5,
+          1.6500220033326507,
+          5.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:dining:3",
+        "room": "dining",
+        "position": [
+          -7.5,
+          1.6500216503086966,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:living:0",
+        "room": "living",
+        "position": [
+          13.9,
+          1.65002217278633,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:living:1",
+        "room": "living",
+        "position": [
+          15.7,
+          1.650022466043552,
+          8.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:living:3",
+        "room": "living",
+        "position": [
+          16.3,
+          1.6500219772815152,
+          5.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ground_hall:0",
+        "room": "ground_hall",
+        "position": [
+          8.55,
+          1.6500218427558728,
+          3.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ground_hall:1",
+        "room": "ground_hall",
+        "position": [
+          7.35,
+          1.6500211131500229,
+          -0.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ground_hall:2",
+        "room": "ground_hall",
+        "position": [
+          5.55,
+          1.6500217654846325,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ground_hall:3",
+        "room": "ground_hall",
+        "position": [
+          9.15,
+          1.6500202466656055,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ensuite:0",
+        "room": "ensuite",
+        "position": [
+          7.55,
+          5.2367246806225705,
+          -8.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:master:0",
+        "room": "master",
+        "position": [
+          6.55,
+          5.221192263262644,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:master:1",
+        "room": "master",
+        "position": [
+          8.35,
+          5.2211915196877925,
+          -4.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:master:2",
+        "room": "master",
+        "position": [
+          8.95,
+          5.3073184291350834,
+          -1.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:master:3",
+        "room": "master",
+        "position": [
+          5.35,
+          5.221191271829509,
+          -5.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_east_hall:0",
+        "room": "upper_east_hall",
+        "position": [
+          15.15,
+          5.221193919502449,
+          1.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_lounge:0",
+        "room": "upper_lounge",
+        "position": [
+          7.15,
+          5.221194880734455,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_lounge:1",
+        "room": "upper_lounge",
+        "position": [
+          5.35,
+          5.221194587477232,
+          5.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_lounge:2",
+        "room": "upper_lounge",
+        "position": [
+          8.35,
+          5.221194489724825,
+          5.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_lounge:3",
+        "room": "upper_lounge",
+        "position": [
+          8.95,
+          5.221195173991676,
+          9.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_room:0",
+        "room": "upper_room",
+        "position": [
+          13.8,
+          5.221194587477232,
+          5.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_room:1",
+        "room": "upper_room",
+        "position": [
+          13.8,
+          5.221195076239269,
+          8.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_room:2",
+        "room": "upper_room",
+        "position": [
+          16.2,
+          5.221194782982047,
+          6.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_room:3",
+        "room": "upper_room",
+        "position": [
+          11.4,
+          5.221194782982047,
+          6.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_hall:0",
+        "room": "upper_hall",
+        "position": [
+          3.2,
+          5.221191564518637,
+          -2.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_hall:1",
+        "room": "upper_hall",
+        "position": [
+          3.2,
+          5.221193503363066,
+          0.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_hall:2",
+        "room": "upper_hall",
+        "position": [
+          3.2,
+          5.221190455457233,
+          -5.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:upper_hall:3",
+        "room": "upper_hall",
+        "position": [
+          3.2,
+          5.221189346395828,
+          -8.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ritual:0",
+        "room": "ritual",
+        "position": [
+          12.8,
+          -1.9347023851423018,
+          -2.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ritual:1",
+        "room": "ritual",
+        "position": [
+          11,
+          -1.9347020918850797,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ritual:2",
+        "room": "ritual",
+        "position": [
+          10.4,
+          -1.846684367542601,
+          -3.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:ritual:3",
+        "room": "ritual",
+        "position": [
+          14,
+          -1.9284316549014289,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:old_furniture:0",
+        "room": "old_furniture",
+        "position": [
+          6.9,
+          -1.9347009514403273,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:old_furniture:1",
+        "room": "old_furniture",
+        "position": [
+          8.1,
+          -1.9347013424499568,
+          4.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:old_furniture:2",
+        "room": "old_furniture",
+        "position": [
+          5.1,
+          -1.9347012446975493,
+          4.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:old_furniture:3",
+        "room": "old_furniture",
+        "position": [
+          8.7,
+          -1.8707390261438999,
+          8.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      },
+      {
+        "id": "arrival:basement_storage:2",
+        "room": "basement_storage",
+        "position": [
+          7.2,
+          -1.934702515478845,
+          -3.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "player": true,
+        "monster": true
+      }
+    ],
+    "monsterSpawns": [
+      {
+        "id": "walker:basement",
+        "room": "basement_storage",
+        "position": [
+          7.2,
+          -1.9347021244692155,
+          -0.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "types": [
+          "walker"
+        ]
+      }
+    ],
+    "patrolPoints": [
+      {
+        "id": "patrol:basement_storage",
+        "room": "basement_storage",
+        "position": [
+          7.2,
+          -1.9347021244692155,
+          -0.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8
+      },
+      {
+        "id": "patrol:old_furniture",
+        "room": "old_furniture",
+        "position": [
+          6.9,
+          -1.9347009514403273,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8
+      },
+      {
+        "id": "patrol:living",
+        "room": "living",
+        "position": [
+          12.7,
+          1.65002217278633,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8
+      },
+      {
+        "id": "patrol:ground_hall",
+        "room": "ground_hall",
+        "position": [
+          6.75,
+          1.6500218185016362,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8
+      },
+      {
+        "id": "patrol:upper_hall",
+        "room": "upper_hall",
+        "position": [
+          3.2,
+          5.221191564518637,
+          -2.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8
+      },
+      {
+        "id": "patrol:master",
+        "room": "master",
+        "position": [
+          6.55,
+          5.221192263262644,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8
+      }
+    ],
+    "closets": [
+      {
+        "id": "upper-hall-closet",
+        "room": "upper_hall",
+        "position": [
+          3.5,
+          5.22119,
+          5.05
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "radius": 1.6,
+        "component": "Closet002_Madera2_0",
+        "inside": [
+          2.65,
+          5.05,
+          5.05
+        ],
+        "exit": [
+          3.5,
+          5.22119,
+          5.05
+        ],
+        "inspect": [
+          3.5,
+          5.22119,
+          5.05
+        ],
+        "doorAxis": "x",
+        "doorSide": "max",
+        "doorThickness": 0.1,
+        "swing": -1.5707963267948966
+      }
+    ],
+    "huggerWaitingPoints": [
+      {
+        "id": "hugger:master",
+        "room": "master",
+        "position": [
+          7.75,
+          5.2211915196877925,
+          -4.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "types": [
+          "hugger"
+        ]
+      },
+      {
+        "id": "hugger:upper_room",
+        "room": "upper_room",
+        "position": [
+          16.2,
+          5.221194978486862,
+          8.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "types": [
+          "hugger"
+        ]
+      },
+      {
+        "id": "hugger:living",
+        "room": "living",
+        "position": [
+          16.3,
+          1.6500219772815152,
+          5.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "types": [
+          "hugger"
+        ]
+      },
+      {
+        "id": "hugger:storage",
+        "room": "storage",
+        "position": [
+          -11.7,
+          1.650021064925713,
+          -0.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "types": [
+          "hugger"
+        ]
+      }
+    ],
+    "keeperGuardPoints": [
+      {
+        "id": "keeper:test-quest",
+        "room": "living",
+        "position": [
+          13.9,
+          1.6500223682911446,
+          7.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.8,
+        "itemId": "test-quest"
+      }
+    ],
+    "threatVersion": 1
+  },
+  "doors": [
+    {
+      "id": "houseExit",
+      "p": [
+        10.468617482708682,
+        -0.02121739737740247,
+        10.035511432444174
+      ],
+      "center": [
+        10.94676996536596,
+        1.0442894858252552,
+        10.035511432444174
+      ],
+      "base": 0
+    },
+    {
+      "id": "Marco_P_Madera6_0Door",
+      "p": [
+        11.019765345452093,
+        3.5666579269029963,
+        0.5178635858478728
+      ],
+      "center": [
+        11.486317669671173,
+        4.591657926902997,
+        0.5178635858478728
+      ],
+      "base": 0
+    },
+    {
+      "id": "Marco_P001_Madera6_0Door",
+      "p": [
+        3.143132851304337,
+        -3.594219344086919,
+        0.6816986243839389
+      ],
+      "center": [
+        3.6096851552980453,
+        -2.569219344086919,
+        0.6816986243839389
+      ],
+      "base": 0
+    },
+    {
+      "id": "Marco_P002_Madera6_0Door",
+      "p": [
+        2.1682377428731368,
+        3.5666580154220986,
+        1.015293301307111
+      ],
+      "center": [
+        2.1682377428731368,
+        4.591658015422098,
+        1.4818457725641543
+      ],
+      "base": -1.5707963267948966
+    },
+    {
+      "id": "Marco_P003_Madera6_0Door",
+      "p": [
+        4.4181613986381105,
+        3.566656367028612,
+        -9.102473806527406
+      ],
+      "center": [
+        4.4181613986381105,
+        4.591656367028612,
+        -8.635921335270364
+      ],
+      "base": -1.5707963267948966
+    },
+    {
+      "id": "Marco_P004_Madera6_0Door",
+      "p": [
+        4.4181613986381105,
+        3.566656793621445,
+        -6.484065661928425
+      ],
+      "center": [
+        4.4181613986381105,
+        4.5916567936214445,
+        -6.017513190671382
+      ],
+      "base": -1.5707963267948966
+    },
+    {
+      "id": "Marco_P005_Madera6_0Door",
+      "p": [
+        4.118391050113891,
+        0.00002176057637237605,
+        0.9500015254468708
+      ],
+      "center": [
+        4.118391050113891,
+        1.0250217605763723,
+        1.416553996703914
+      ],
+      "base": -1.5707963267948966
+    },
+    {
+      "id": "Marco_P009_Madera6_0Door",
+      "p": [
+        4.195596706347194,
+        0.000022113800707046494,
+        3.1180770385100143
+      ],
+      "center": [
+        4.195596706347194,
+        1.025022113800707,
+        3.5846295097670575
+      ],
+      "base": -1.5707963267948966
+    },
+    {
+      "id": "Marco_P010_Madera6_0Door",
+      "p": [
+        -8.720914540590808,
+        0.000022223399763987572,
+        3.790791256872109
+      ],
+      "center": [
+        -8.720914540590808,
+        1.025022223399764,
+        4.257343728129152
+      ],
+      "base": -1.5707963267948966
+    },
+    {
+      "id": "Marco_P011_Madera6_0Door",
+      "p": [
+        -7.489637229489245,
+        0.000021992683305827043,
+        2.420560173417635
+      ],
+      "center": [
+        -7.023084958190081,
+        1.025021992683306,
+        2.420560173417635
+      ],
+      "base": 0
+    },
+    {
+      "id": "Marco_P012_Madera6_0Door",
+      "p": [
+        -4.4676798995743185,
+        0.000021992683305827043,
+        2.420560173417635
+      ],
+      "center": [
+        -4.001127628275155,
+        1.025021992683306,
+        2.420560173417635
+      ],
+      "base": 0
+    },
+    {
+      "id": "Marco_P013_Madera6_0Door",
+      "p": [
+        10.132877228545855,
+        0.000020856965246451864,
+        -4.596324034176765
+      ],
+      "center": [
+        10.132877228545855,
+        1.0250208569652464,
+        -4.129771562919721
+      ],
+      "base": -1.5707963267948966
+    }
+  ],
+  "wardrobes": [
+    {
+      "name": "Closet_Madera2_0",
+      "min": [
+        9.314278869235258,
+        3.5515441730152526,
+        -2.3439042746333256
+      ],
+      "max": [
+        9.99182082529768,
+        4.754774808235739,
+        -0.017802512253934477
+      ]
+    },
+    {
+      "name": "Closet001_Madera2_0",
+      "min": [
+        7.490740004155727,
+        3.536623544602916,
+        -7.261888716501205
+      ],
+      "max": [
+        8.693969958024685,
+        5.88905645495674,
+        -5.509749232534708
+      ]
+    },
+    {
+      "name": "Closet002_Madera2_0",
+      "min": [
+        2.2986877068113283,
+        3.568083736134061,
+        4.4465604418105364
+      ],
+      "max": [
+        2.976230131428713,
+        5.894185302482558,
+        5.649790961905544
+      ]
+    },
+    {
+      "name": "Closet003_Madera2_0",
+      "min": [
+        1.2990870165284087,
+        -0.08976298889464474,
+        0.7981542975359707
+      ],
+      "max": [
+        1.9766289725908306,
+        2.23633857745381,
+        2.00138455378649
+      ]
+    }
+  ]
+}

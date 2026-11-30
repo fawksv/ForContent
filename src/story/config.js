@@ -1,3 +1,4 @@
+import {CHECKPOINT_DEFINITIONS} from '../core/checkpoints.js';
 export const PROLOGUE = {
  version: 1,
  timing: { pullback: 3.7, tutorial: 5, teamMessage: 4.5, stand: 1.1, phoneDelay: 40, pickup: .9, message: 3.3, silence: 1.6, putdown: .8, monologue: 3.4, fade: .9, travel: 1.8, teamLine: 5, equipment: 1.6, turn: 1.5, use: 2 },
@@ -22,7 +23,7 @@ export const PROLOGUE = {
  record: {title:'郊外旧宅附近数名年轻人失踪',text:'本地新闻 / 事件追踪\n\n近日，数名年轻人在前往郊外一栋废弃住宅附近后失去联系。警方正在调查，失踪原因尚未查明。\n\n警方提醒：作案人员可能仍在附近，请无关人员不要靠近该区域。\n\n网上关于这栋住宅的传言持续发酵。'},
  bill: {title:'逾期账单',text:'待缴费用\n\n房租：已逾期\n生活费用：待结清\n\n请尽快处理欠款。'}
  },
- assets: { models: { rental:null, exterior:null, teamLead:null, teamMember:null, phone:null, camera:null, flashlight:null, radio:null }, audio:{ notification:null, ring:null, water:null, flush:null, door:null } }
+ assets: { models: { rental:null, exterior:null, teamLead:null, teamMember:null, phone:null, camera:null, radio:null }, audio:{ notification:null, ring:null, water:null, flush:null, door:null } }
 };
-export const CHECKPOINTS = ['seated','phone_done','exterior_arrival','equipped','house_entered'];
-export function newProgress() { return {scene:'rental',stage:'pullback',checkpoint:null,phoneElapsed:0,phoneRinging:false,interactions:[],storyEvents:[],equipment:[],readInfo:[],toiletUses:0}; }
+export const CHECKPOINTS = Object.values(CHECKPOINT_DEFINITIONS).map(v=>v.key);
+export function newProgress() { return {scene:'rental',stage:'pullback',checkpoint:null,phoneElapsed:0,phoneRinging:false,interactions:[],storyEvents:[],equipment:[],readInfo:[],inspectionRecords:{},toiletUses:0,objective:{id:null,progress:{}},phone:{signal:true,messages:[]},inventory:{pickedUp:[],backpack:[]},playerState:{health:null,weapon:null,ammo:null},otherworld:null,monsters:null,ritual:{items:[],progress:null}}; }

@@ -1,0 +1,215 @@
+{
+  "pass": "A",
+  "generated_at": "2026-11-29T21:35:43+08:00",
+  "coordinate_contract": {
+    "gltf_up": "+Y",
+    "gltf_forward": "+Z",
+    "unit": "meter",
+    "origin": "feet-center",
+    "blender_note": "Blender is Z-up; characters were yawed to face Blender -Y, which the glTF exporter maps to +Z forward."
+  },
+  "assets": {
+    "walker": {
+      "file": "walker.game.glb",
+      "root": "FC_Walker",
+      "hierarchy": "FC_* / Body / (armature + mesh)",
+      "source_file": "public/assets/models/walker.glb",
+      "source_sha256": "dc607bc2a87590972e568d4f9069a9cf5a69d0f1080d0c091cdd1eda259edcbc",
+      "source_bytes": 16880660,
+      "source_triangles": 99197,
+      "output_sha256": "f44dda0527103f43671c45a58855c0ba2540d6983a8307dc2aacb74486d48682",
+      "bytes": 8136704,
+      "bytes_mb": 8.137,
+      "triangles": 49999,
+      "meshes": 1,
+      "materials": [
+        "tripo_material_a4ec221e-1096-4caf-9a67-d287b2acbddd"
+      ],
+      "images": [
+        {
+          "name": "Image_1",
+          "mime": "image/png",
+          "bytes": 2469312
+        },
+        {
+          "name": "Image_2",
+          "mime": "image/jpeg",
+          "bytes": 266605
+        },
+        {
+          "name": "Image_0",
+          "mime": "image/jpeg",
+          "bytes": 626900
+        },
+        {
+          "name": "Image_1",
+          "mime": "image/png",
+          "bytes": 1398930
+        }
+      ],
+      "height_m": 1.850001,
+      "bounds_size_m": [
+        1.067043,
+        0.477791,
+        1.850001
+      ],
+      "feet_zmin": -8.404628459857122e-08,
+      "uniform_scale": 0.9445881997908372,
+      "yaw_z_deg": -90.0,
+      "source_height_m": 1.9585254192352295,
+      "measured_from": "POSE",
+      "skins": 1,
+      "joints": 34,
+      "animations": [],
+      "extensionsUsed": [
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ],
+      "forbidden_extensions_present": {},
+      "budget": {
+        "triangles": [
+          30000,
+          60000
+        ],
+        "bytes_max": 10000000,
+        "height_m": 1.85,
+        "in_triangle_budget": true,
+        "in_size_budget": true
+      },
+      "reimport_rest_height_m": 1.8500006198883057,
+      "reimport_pose_height_m": 1.8500003814697266
+    },
+    "hugger": {
+      "file": "hugger.game.glb",
+      "root": "FC_Hugger",
+      "hierarchy": "FC_* / Body / (armature + mesh)",
+      "source_file": "public/assets/models/hugger.glb",
+      "source_sha256": "40a87c355ad32fbe62982fc20563bd67187be1511fddbae17f719ca803f0fd4c",
+      "source_bytes": 5701872,
+      "source_triangles": 39986,
+      "output_sha256": "a2b0223406f8f43503448fcaf420a7a80bda249a2c3aeb298ee59d84c13a0b47",
+      "bytes": 6041308,
+      "bytes_mb": 6.041,
+      "triangles": 39986,
+      "meshes": 1,
+      "materials": [
+        "Material_1"
+      ],
+      "images": [
+        {
+          "name": "Image_0",
+          "mime": "image/png",
+          "bytes": 3475999
+        }
+      ],
+      "height_m": 1.1,
+      "bounds_size_m": [
+        0.500797,
+        0.42626,
+        1.1
+      ],
+      "feet_zmin": -1.8684612257402478e-07,
+      "uniform_scale": 0.6470586692586033,
+      "yaw_z_deg": 0.0,
+      "source_height_m": 1.7000004053115845,
+      "measured_from": "REST",
+      "skins": 1,
+      "joints": 25,
+      "animations": [
+        {
+          "name": "Armature|RunFast|baselayer",
+          "channels": 75,
+          "duration_s": 0.5
+        }
+      ],
+      "extensionsUsed": [],
+      "forbidden_extensions_present": {},
+      "budget": {
+        "triangles": [
+          20000,
+          40000
+        ],
+        "bytes_max": 6000000,
+        "height_m": 1.1,
+        "in_triangle_budget": true,
+        "in_size_budget": false
+      },
+      "reimport_rest_height_m": 1.1000003814697266,
+      "reimport_pose_height_m": 1.0999999046325684
+    },
+    "keeper": {
+      "file": "keeper.game.glb",
+      "root": "FC_Keeper",
+      "hierarchy": "FC_Keeper / Body / mesh",
+      "source_file": "public/assets/models/keeper.glb",
+      "source_sha256": "779495636441b99d2abaf80a70af5682af76f9d9a4d4dc8b88397c44385381b3",
+      "source_bytes": 55062832,
+      "source_triangles": 803246,
+      "output_sha256": "d06961910eb155c805018dfb3df32414663be755ae51f2b8f712d66c0f23c079",
+      "bytes": 11384064,
+      "bytes_mb": 11.384,
+      "triangles": 60000,
+      "meshes": 1,
+      "materials": [
+        "material_0"
+      ],
+      "images": [
+        {
+          "name": "keeper_normal_bake",
+          "mime": "image/jpeg",
+          "bytes": 1421800
+        },
+        {
+          "name": "Image_0",
+          "mime": "image/jpeg",
+          "bytes": 2668021
+        },
+        {
+          "name": "Image_1",
+          "mime": "image/png",
+          "bytes": 3300245
+        }
+      ],
+      "height_m": 1.9,
+      "bounds_size_m": [
+        0.95637,
+        0.734278,
+        1.9
+      ],
+      "feet_zmin": 0.0,
+      "uniform_scale": 0.9981155462394057,
+      "yaw_z_deg": 0.0,
+      "source_height_m": 1.9035872220993042,
+      "measured_from": "REST",
+      "skins": 0,
+      "joints": 0,
+      "animations": [],
+      "extensionsUsed": [],
+      "forbidden_extensions_present": {},
+      "budget": {
+        "triangles": [
+          40000,
+          80000
+        ],
+        "bytes_max": 12000000,
+        "height_m": 1.9,
+        "in_triangle_budget": true,
+        "in_size_budget": true
+      },
+      "reimport_rest_height_m": 1.9000000953674316,
+      "reimport_pose_height_m": 1.9000000953674316
+    }
+  },
+  "tests": {
+    "static_gltf_validate": "ok",
+    "reimport_standing_bounds": "ok",
+    "visual_front_side_back": "ok",
+    "browser_fps": "未测试",
+    "hugger_run_clip_in_engine": "未测试",
+    "originals_sha256_on_export_machine": "match"
+  },
+  "animation_pass_b": {
+    "status": "not_started",
+    "note": "A-only delivery. No *.animated.glb in this folder."
+  }
+}

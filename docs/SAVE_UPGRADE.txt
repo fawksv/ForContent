@@ -1,0 +1,133 @@
+《节目效果》存档升级与本轮追加修正
+日期：2026-11-28
+
+结果与范围
+保留每40秒有效游戏时间自动存档，新增CP00–CP07关键节点即时存档。两类请求共用AutosaveClock队列、Game.writeSave、SaveSystem.save/validateSave/loadCandidates/读取接口，没有独立的第二套存档系统。
+已读取Notion FC-9、FC-2、FC-22。以本轮聊天后续更正为准：完全移除手电，仅摄像机夜视；设备仅摄像机和无线电；移除误加的走廊马桶，保留原模型两个卫生间原有马桶；到达外围立即使用同一凶宅GLB。
+没有新增正式怪物、战斗、弹药数值、随机空间或仪式玩法。换弹是可改绑的输入及后续事件接口。
+
+检查点接入
+CP00 / seated：拉远至电脑坐姿、状态稳定后保存；保留原初始化检查点。
+CP01 / stood：起身动画结束，rental_free与自由控制恢复后保存；读档不重复开场与电脑负责人消息。
+CP02 / phone_done：公寓妻子/房东消息、收手机及独白结束，出口任务开启后保存。
+CP03 / exterior_arrival：真实凶宅外部GLB与场景过渡完成后、团队对话开始前保存；读档会正常启动团队对话。
+CP04 / equipped：团队对话、摄像机/无线电领取及镜头结束，恢复控制后保存。后续确认取消手电，不再领取或保存它。
+CP05 / house_entered：内部模型、入场过渡完成并获得控制权后保存，house.timerStarted=true、elapsed=0。新探索计时从此开始。
+CP06 / house_chat_done：凶宅群聊收手机，调查一楼灯光任务开启后保存。
+CP07 / otherworld_opened：灯光、入口镜头和无信号手机全部结束；原位/原朝向、设备状态、阶段HUD及背包状态恢复后保存。只有提交成功才发布未来怪物/随机门启动事件，确保CP07在攻击性怪物接口之前提交。
+
+统一计时、合并及安全
+AutosaveClock包含elapsed、pending及retryIn；每40秒有效时间产生一次timer请求，关键点直接request+flush，不受间隔限制。
+成功写入才清空等待请求并把存档时钟归零；失败保留旧存档与待处理请求，至少间隔2秒再试，避免每帧写入和提示刷屏。
+关键请求与普通事件/定时请求合并，保留关键请求属性，写入当前最新完整状态。多次请求不会产生玩家可见的额外槽位。
+暂停、设置、窗口失焦和加载期间不累计有效存档时间。正常剧情/设备演出可以累计时间，但只有演出结束、控制稳定后才写盘。阅读、检视、背包、编辑器及其他控制锁期间延迟写入。
+存档时钟与公寓40秒手机剧情、凶宅60秒团队消息各自独立；检查点成功保存不修改故事计时进度。
+Game.canAutosave同时检查阶段、加载、时间线、控制锁、暂停/隐藏状态、保存安全状态以及实际地面/碰撞支持，拒绝存储不安全位置。
+未来系统调用 game.setSaveDanger(reason, true/false)，reason为 attacked / chased / unsafe_position / teleport / death / ending。攻击、追击、危险位置和传送延迟；death、ending清空待处理请求并禁止保存。
+
+数据结构
+主存档键沿用 for-content.progress.v2，封装version=3；继续兼容旧version=2，不读取归档v1游戏进度。
+后台关键备用键：for-content.checkpoint.backup。设置仍独立存于 for-content.settings.v2。
+两个存档键使用完全相同的记录结构：
+ {
+   version: 3,
+   savedAt: ISO8601 UTC时间,
+   reason: checkpoint / timer / event等触发原因,
+   checkpointId: CP00...CP07,
+   integrity: 内容完整性校验值,
+   progress: {
+     checkpoint: 原有内部检查点名称或新增名称,
+     scene, stage,
+     resume: {stage, position:[x,y,z], yaw, pitch, world,
+              devices:{cameraView,recordingTime}, doors:[{id,angle,target}]},
+     storyEvents, interactions, readInfo, inspectionRecords, equipment,
+     phoneElapsed, phoneRinging,
+     house:{phase,elapsed,timerStarted,messageTriggered,chatCompleted,
+            investigationStarted,lightsCompleted,noSignalCompleted,phase2Started},
+     objective:{id,progress}, phone:{signal,messages},
+     inventory:{pickedUp,backpack},
+     playerState:{health,weapon,ammo}, otherworld, monsters,
+     ritual:{items,progress}, toiletUses
+   }
+ }
+当前尚未开发的生命值逻辑、武器弹药、异界、怪物和仪式数据保持null或空集合；不设正式数值，也不启动玩法。已有物品检视记录、消息/信号、设备、门和剧情计时会保存。
+完整性校验用于检测意外数据损坏，不作为安全认证。较早的v3开发记录没有校验字段时仍可兼容读取。旧数据中不再支持的设备和设备开关字段在规范化读取时丢弃，源代码已无手电功能。
+实际八个检查点示例：docs/save-checkpoint-fixtures.json。
+
+覆盖、失败保护和恢复
+普通timer/event仅覆盖最新存档，不改关键备用。critical检查点才更新备用快照。
+每个localStorage.setItem是单条原子写入。关键写入先写备用，若主记录写入失败会尝试回滚备用；原主记录不被破坏。备用写入失败则不碰主记录。没有无效状态覆盖旧有效记录的路径。
+读取按主记录→关键备用排序，用同一校验器检查版本、JSON、元数据、校验值、场景及位置格式。主记录无效时自动读备用。
+真正场景加载后再次验证位置支持和碰撞；主位置无法恢复时尝试备用。没有可用备用或旧模型版本已变更时，可以退回对应检查点的稳定出生位置，而非卡在虚空或输入锁里。
+场景资源本身无法加载时保留存档，显示恢复失败界面，不擅自清除进度。
+读取清理临时输入锁、手机动画和时间线；CP00/CP03可重启相应尚未完成的前置剧情，CP01/CP02/CP04/CP06/CP07恢复其已完成状态。不会重复领取设备或重复播放已完成转阶段演出。
+
+死亡与返回菜单
+当前无正式伤害和怪物系统，已提供 beginDeath() / showDeathEnding() / endRun() 生命周期接口及最小结局面板。
+showDeathEnding使用FC-22标题和说明，提供“再次尝试”“回到主菜单”。再次尝试调用正常continue，读取最新有效存档并支持备用回退。
+beginDeath禁止保存、取消待处理请求和演出，锁住输入。已死亡或health<=0的记录不能覆盖有效进度。
+死亡结局的回到主菜单通过endRun清除主记录和备用记录，禁用继续游戏；设置不删除。
+普通暂停菜单返回主菜单仅结束本次会话，不清除进度。
+没有新增手动存档或多槽位UI。
+
+视觉与本轮追加修改
+定时和关键存档共用右上角旋转图标，成功显示后约1.7秒内自然淡出；失败不会显示成功图标。开发信息显示原因、CP编号、名称、时间和等待/危险状态。
+凶宅群聊和无信号手机使用PhoneChat，从上往下排列，自己的消息靠右；公寓锁屏消息仍使用原PhoneNotifications，不改变其通知卡片行为。
+外部到达场景使用同一abandoned_house.glb和原街区背景，实测沿原模型门前路径可走到正门并交互。没有把街区扩展为新关卡。
+地下室入口在一楼左侧走廊的门后，门交互明确标注地下室，增加静态“地下室”标识。调查区、箭头及镜头改为真实门洞位置。
+镜头靠近入口展示下行楼梯，停留后平滑回到玩家原位、原朝向，手机剧情结束后恢复自由操作及此前摄像机状态。验证镜头路径无碰撞穿越，玩家实际可从出生点走到地下室。
+完全移除手电光源、逻辑、开关、设置和设备记录。黑暗处依靠摄像机黄绿色夜视。
+默认B打开背包、R换弹，开场提示按当前绑定显示；换弹加入可改绑设置，旧设置兼容迁移。第二阶段前这两种操作仅独白“现在没必要这么做”，共享3秒冷却，不打开背包或执行换弹。
+第二阶段换弹仅发出 player:reload-request 事件，携带当前预留武器/弹药数据，不加入未策划的数值或战斗行为。
+夜色调整为更深午夜环境，减少全局照明，在原模型窗口配置4处冷色局部月光，摄像机夜视仍可正常辨认空间。
+删除取景器“C返回肉眼视角”提示；用8条独立短线组成四角标记，没有连续完整边框。任务提示移到右上角，避开左上REC及保存图标。血条继续无“生命值”文字。
+
+验证
+环境：Windows、本机Chrome、Three.js/Vite、已有Playwright；Browser插件未提供。主要视口1280×800，生产设置另验390×844。
+npm test：46项通过，涵盖旧系统及8个新增存档专项测试。
+npm run build：通过；仍有Three.js现有大包体积提示。
+tests/save-checkpoints.browser.cjs：实际剧情逐一生成CP00–CP07，每点核对提交、元数据、计时归零；逐一刷新继续；关闭标签再开同源标签恢复CP07。CP07在未来怪物启动接口之前提交，任务/消息/设备和控制恢复正确。
+tests/save-safety.browser.cjs：验证独立故事计时、多个危险并存、动画延迟、稳定时提交、几何无效位置和坏JSON回退、死亡不写档、重试、正常返回菜单保留、死亡返回菜单清除两份存档且保留设置。
+tests/autosave.browser.cjs：原40秒计时、暂停排除、动画延后、位置/朝向/室内门及公寓状态恢复通过。
+tests/house-story.browser.cjs：25项阶段和剧情回归通过，包括动画中写档延迟、读档不重复完成剧情、摄像机退出恢复、提前到达、无信号和阶段HUD/背包。
+tests/basement-entry.browser.cjs：107段路径使用实际Player.update走入地下室；只剩原模型两个马桶；镜头路径采样无墙/楼板碰撞；展示楼梯后还原朝向与操作。
+tests/house-editor.browser.cjs：原组件变换编辑、碰撞重建、保存项目JSON、重载及暂停/设置时钟排除通过；测试后还原配置。
+tests/chat-layout.browser.cjs：聊天第二条在第一条下方、第一条不被通知动画顶起、自己的气泡靠右，公寓通知渲染器保持独立。
+tests/night-controls.browser.cjs：无手电属性/相机随身灯/设置项，B/R初始提示，阶段前独白，夜视、换弹改键、第二阶段接口及背包，空取景器文字、无完整边框及任务与REC不重叠通过。
+tests/save-exterior.browser.cjs：真实外部模型、稳定CP03、玩家实际移动到正门和普通交互射线通过。
+tests/house-production.browser.cjs：生产菜单/窄屏设置、换弹键、无debug入口及零页面/console错误通过。
+tests/apartment.browser.cjs：完整公寓→原真实40秒手机通知→团队对话→真实GLB外部→入屋过渡回归通过，零浏览器错误。
+用户已在当前版本完成试玩，并于本轮确认“可以了 我玩过了”。
+
+本轮修改文件
+新增：
+ src/core/checkpoints.js：CP00–CP07定义和兼容名称映射。
+ src/scenes/imported-exterior.js：外围复用同一GLB及门前通行和团队位置。
+ src/ui/phone-chat.js：普通聊天消息排列。
+ tests/save-checkpoints.test.js、save-checkpoints.browser.cjs、save-safety.browser.cjs、save-exterior.browser.cjs、basement-entry.browser.cjs、chat-layout.browser.cjs、night-controls.browser.cjs。
+ docs/SAVE_UPGRADE.txt、save-checkpoint-fixtures.json及本轮画面证据。
+修改：
+ src/core/autosave.js：统一请求队列、40秒时钟、安全接口及失败重试。
+ src/core/save.js：v3封装、完整性、备用、失败保护与v2兼容。
+ src/main.js：统一提交/恢复、安全位置验证、死亡生命周期、调试信息、按键及手电删除。
+ src/story/config.js：8个检查点及未来系统数据占位。
+ src/story/controller.js：CP00–CP05接入，加载完成后再推进。
+ src/story/house-controller.js：CP06/CP07、成功存档后发布接口、消息数据和入口演出。
+ src/story/house-config.js：真实调查区与地下室观察/镜头位置，修正误判的二楼房间名称。
+ src/scenes/prologue-world.js：外部路由到GLB，保留显式legacy用于旧灰盒测试。
+ src/scenes/imported-house.js：入口标识、指引、移除新增马桶及午夜/月光。
+ src/scenes/house-components.js：拆分后保留阴影属性。
+ src/scenes/house-editor.js：允许配置演出摄像机位置。
+ src/core/settings.js：删除手电，增加可改绑reload。
+ src/ui/ui.js：存档淡出、B/R初始提示。
+ index.html、src/style.css：移除取景器提示、四角线、右上任务和普通聊天样式。
+ tests/prologue.test.js、apartment.browser.cjs、prologue.browser.cjs、house-story.browser.cjs、house-assets.browser.cjs、house-editor.browser.cjs、house-production.browser.cjs：适配明确的新检查点/几何/设备和UI规则。
+ README.md、GAME_DESIGN.md、docs/HOUSE_V020.txt：更新当前范围，标记旧交付记录被后续更正覆盖。
+删除：src/scenes/house-props.js（误加马桶）。
+未覆盖原始GLB，没有提交Git或发布到外部服务。
+
+限制
+死亡存档生命周期已验证，但没有新增正式伤害来源、怪物或死亡动画；未来系统需调用这些接口。
+武器、弹药、实际背包物品和异界/怪物/仪式状态目前是数据占位，需随对应玩法接入。
+本地浏览器存储被用户清空，或主记录与备用都损坏时无法凭空恢复。跨设备云存档未开发。
+原模型外围目前仅开放门前到入口的必要路线；街区是背景。低端GPU和其他浏览器的长期性能未做专项验收。

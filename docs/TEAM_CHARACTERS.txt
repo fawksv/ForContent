@@ -1,0 +1,28 @@
+团队角色替换记录
+2026-11-28
+
+female_character.glb → 女团队负责人，身高归一为1.68米。
+casual_male_character.glb → 男团队成员，身高归一为1.78米。
+保留原始GLB、材质与贴图；移除旧方块人物。人物脚底通过原场景地面射线校准，身体碰撞不挡主角到正门的路线。
+女模型自带74关节骨骼，但无动画片段。男模型为单静态网格，无骨骼、无动画片段；运行时生成轻量躯干/头/手臂骨架和混合权重，没有改写原素材。
+两人自然垂手站立，有轻微呼吸及头部动作。对白当前说话人有额外点头与手臂手势，非说话人保持倾听姿态；没有宣称音频口型同步。
+人物随主角位置平滑转身、头部略微跟随视线；动作仅由游戏帧时间推进，暂停菜单同步冻结。场景退出释放人物网格、贴图和骨骼资源。
+角色和住宅全部加载完成后才允许进入团队剧情与CP03；CP04恢复时重建人物待机，不重复团队对白。
+固定冷色补光仅位于门前，帮助午夜环境下看清面部，不是玩家手电。
+
+修改文件
+新增 src/scenes/team-actors.js：素材配置、静态网格运行时骨架、自然站姿、角色朝向和对白动作。
+修改 src/scenes/imported-exterior.js：移除方块人、加载两个人物、校准地面/镜头/碰撞及资源生命周期。
+修改 src/story/controller.js：对白开始/结束通知当前说话人。
+新增 tests/team-actors.test.js、tests/team-actors.browser.cjs。
+新增 public/assets/character-credits.txt：原模型署名。
+画面 docs/team-characters.png。
+
+验证
+npm test：48项通过。
+浏览器：Chrome，1280×800，已有Playwright；Browser插件未提供。
+team-actors.browser.cjs：19项人物/对白/比例/落地/视线/检查点检查通过；另验证暂停冻结、CP04重载不重复对话，零页面/console错误。
+save-exterior.browser.cjs：新人物碰撞不阻挡实际玩家走到门口，普通交互射线可命中正门。
+原始文件SHA256：
+female_character.glb 6063aea8304268ec01281fa4d56cb8b57db0b70bb31f7b2013849dc19277bea3
+casual_male_character.glb 0ea499fa4493de142fdf4e99fe76c990a68914a78f816ed5a3a9b4b9f5520b20

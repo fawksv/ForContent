@@ -1,0 +1,2 @@
+// Simple repo-native silhouettes; GLBs remain the world and held resources.
+export function weaponIcon(id){const paths={pistol:'M7 15h35v8H28l-5 22H12l3-22H7z M34 23h9v8H29',knife:'M9 40l12-12 7 7-12 12z M22 27L45 5c3 14-4 24-16 29z',crowbar:'M15 46l18-28c9-14 19-5 12 2l-5 5-4-4-17 28z'};return paths[id]?`<svg viewBox="0 0 56 56" aria-hidden="true"><path d="${paths[id]}" fill="currentColor"/></svg>`:'×';}
