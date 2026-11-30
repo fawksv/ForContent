@@ -11,7 +11,7 @@ import {HOUSE_ROOMS,HOUSE_STORY} from '../story/house-config.js';
 export const HOUSE_ASSET='/assets/models/abandoned_house.glb';
 export function createImportedHouse(){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x02040a);scene.fog=new THREE.Fog(0x02040a,35,90);
- scene.add(new THREE.HemisphereLight(0x9abbd9,0x090b10,.17));const moon=new THREE.DirectionalLight(0xacc9ed,.16);moon.position.set(-10,20,8);scene.add(moon);
+ scene.add(new THREE.HemisphereLight(0xa1b7cb,0x101217,.22));const moon=new THREE.DirectionalLight(0xb6c9e5,.19);moon.position.set(-10,20,8);scene.add(moon);
  const root=new THREE.Group();root.name='imported house';scene.add(root);let collision,disposed=false,debug;
  const arrow=new THREE.Mesh(new THREE.ConeGeometry(.12,.3,4),new THREE.MeshBasicMaterial({color:0xdce9a7}));arrow.rotation.z=Math.PI;arrow.userData.ignoreRay=true;arrow.visible=false;scene.add(arrow);
  const anomaly=new THREE.PointLight(0xffdfab,0,12);anomaly.position.set(10,2.8,6);scene.add(anomaly);
@@ -26,7 +26,7 @@ export function createImportedHouse(){
  // Keep neighborhood scenery untouched; only house meshes participate in editing/collision.
  const meshes=[];gltf.scene.traverse(o=>{if(o.isMesh)meshes.push(o);});for(const o of meshes){const b=new THREE.Box3().setFromObject(o);if(/Colision|Fusil/i.test(o.name)){o.visible=false;continue;}if(b.min.x< -18.5||b.max.x>18.5||b.min.z< -11||b.max.z>12.6){o.userData.noCollision=true;continue;}for(const m of Array.isArray(o.material)?o.material:[o.material]){m.emissiveIntensity=0;}o.userData.editorKey='mesh:'+meshes.indexOf(o)+':'+o.name;world.components.push(o);}
  for(const o of world.components){o.receiveShadow=true;o.castShadow=!/Vidrio|Telara/.test(o.name);}
- world.moonPatches=[];for(const [x,y,z,tx,ty,tz]of[[14.32,1.4,-3.02,14.3,.12,.9],[1.18,1.4,5.92,1.2,.12,2.2],[5.88,4.6,9.84,5.9,3.7,6.8],[13.94,4.6,9.84,13.9,3.7,6.8]]){const light=new THREE.SpotLight(0xa7bfe8,7,9,.56,.6,1.7);light.name='window moonlight';light.position.set(x,y,z);light.target.position.set(tx,ty,tz);light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.normalBias=.025;scene.add(light,light.target);world.moonPatches.push(light);}
+ world.moonPatches=[];for(const [x,y,z,tx,ty,tz]of[[14.32,1.4,-3.02,14.3,.12,.9],[1.18,1.4,5.92,1.2,.12,2.2],[5.88,4.6,9.84,5.9,3.7,6.8],[13.94,4.6,9.84,13.9,3.7,6.8]]){const light=new THREE.SpotLight(0xb3c6e4,8,9,.56,.6,1.7);light.name='window moonlight';light.position.set(x,y,z);light.target.position.set(tx,ty,tz);light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.normalBias=.025;scene.add(light,light.target);world.moonPatches.push(light);}
  world.assetAudit={meshes:meshes.length,visibleMeshes:world.components.length};
  // Original entrance door: keep original mesh/material, establish hinge at its edge.
  const exit=gltf.scene.getObjectByName('Puerta_Puerta_0');if(exit){const b=new THREE.Box3().setFromObject(exit);const pivot=new THREE.Group();pivot.position.set(b.min.x,b.min.y,(b.min.z+b.max.z)/2);scene.add(pivot);pivot.attach(exit);exit.userData={...exit.userData,id:'houseExit',label:'打开住宅正门',noCollision:true};world.frontDoor={id:'houseExit',pivot,mesh:exit,base:0,angle:0,target:0,swing:-Math.PI/2,clearance:.7,box:new THREE.Box3().setFromObject(exit)};world.doors.push(world.frontDoor);world.interactables.push(exit);}

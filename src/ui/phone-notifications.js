@@ -19,10 +19,10 @@ export class PhoneNotifications {
  update(seconds){
   const t=Math.min(1,Math.max(0,seconds/.6));
   const ease=1-Math.pow(1-t,4);
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=document.body.classList.contains('reduce-effects')||matchMedia('(prefers-reduced-motion: reduce)').matches;
   for(const {row,delta,fresh} of this.items){
    row.style.transform=reduce?'none':`translateY(${delta*(1-ease)}px)`;
-   row.style.opacity=fresh?String(Math.min(1,t*3)): '1';
+   row.style.opacity=reduce?'1':fresh?String(Math.min(1,t*3)): '1';
   }
  }
 }

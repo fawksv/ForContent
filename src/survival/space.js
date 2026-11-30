@@ -38,7 +38,7 @@ export class SurvivalSpace {
  g.player.updateStance(10,false);g.camera.position.fromArray(point.position);g.player.orient(point.rotation[1],0);g.input.keys.clear();visits[point.room]=(visits[point.room]||0)+1;this.cooldown=SPACE.cooldown;this.inside.clear();
  if(!knows)c.active=false;if(knows){g.setSaveDanger('chased',true);witness.aware=true;witness.portalQueue??=[];witness.portalQueue.push(c.id);witness.portalId=witness.portalQueue[0];c.monsters.push(witness.id);}
  if(s.enemies.attached){const hugger=s.enemies.instances.get('hugger');hugger.attachYaw=g.player.yaw+Math.PI;hugger.position.copy(g.camera.position).add(new THREE.Vector3(0,-g.player.eyeHeight,0));hugger.root.position.copy(hugger.position);}
- s.commit('room_transfer');return c;
+ g.visuals?.teleport();s.commit('room_transfer');return c;
  }finally{g.gate.unlock('teleport');g.setSaveDanger('teleport',false);}}
  safeArrival(point){const s=this.system,p=new THREE.Vector3(...point.position),feet=p.clone().add(new THREE.Vector3(0,-1.65,0));return s.enemies.nav.valid(feet,.3)&&[...s.enemies.instances.values()].every(e=>e.type==='hugger'||e.position.distanceTo(feet)>Math.max(SPACE.arrivalSeparation,e.cfg.range+1));}
  monsterArrival(c,e){const s=this.system,g=s.g,candidates=g.world.logic.safeLandings.filter(p=>c.monsterArrivals.includes(p.id));for(const point of candidates){const p=new THREE.Vector3(...point.position).add(new THREE.Vector3(0,-1.65,0));if(p.distanceTo(g.camera.position)>SPACE.arrivalSeparation&&s.enemies.nav.valid(p,e.cfg.radius)&&[...s.enemies.instances.values()].every(other=>other===e||other.position.distanceTo(p)>1))return p;}return null;}

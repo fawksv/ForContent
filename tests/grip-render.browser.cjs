@@ -9,7 +9,11 @@ const url=process.env.GAME_URL||'http://127.0.0.1:5178/?debug=1';
  assert(await p.locator('#start').isVisible());assert.equal(await p.locator('vite-error-overlay').count(),0);
  await p.locator('[data-house=jump]').click();await p.waitForFunction(()=>window.__game.world.kind==='house'&&window.__game.world.assetStatus==='ready');
  await p.evaluate(()=>{const g=window.__game;g.requestPointer=()=>{};for(const [id,item]of [['living-weapon','crowbar'],['dining-weapon','knife'],['basement-weapon','pistol'],['entry-aid','medkit'],['hall-supply','ammo']])g.world.spawnPoints.find(p=>p.id===id).weights=[{item,weight:1}];
-  if(g.houseStory.phase2)throw Error('phase one unexpectedly changed');g.houseStory.enablePhase2();g.checkpoint('CP07');window.requestAnimationFrame=()=>0;
+  if(g.houseStory.phase2)throw Error('phase one unexpectedly changed');g.houseStory.enablePhase2();
+  // This fixture tests grips and compositing after the first encounter. Picking
+  // up the basement weapon during that cinematic intentionally clears the held rig.
+  g.survival.enemies.data.encounterTriggered=true;g.survival.space.data.basementEncounterCompleted=true;
+  g.checkpoint('CP07');window.requestAnimationFrame=()=>0;
   window.__step=t=>{for(let n=0;n<t-1e-8;n+=.01){g.survival.update(.01);g.viewmodels.update(.01);}};
   window.__draw=(mode='normal')=>{g.nightVision.enabled=mode!=='camera';g.setCameraMode(mode!=='normal');g.cameraRig.set(mode!=='normal',{instant:true});g.frame(g.last+16);if(g.debugPanel)g.debugPanel.hidden=true;document.querySelector('#house-debug').hidden=true;};
   g.camera.position.set(10.95,1.65,8.8);g.player.orient(0);

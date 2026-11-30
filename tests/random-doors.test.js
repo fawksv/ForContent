@@ -18,14 +18,14 @@ function fixture(){
 function random(value,fn){const original=Math.random;let calls=0;Math.random=()=>{calls++;return value;};try{fn(()=>calls);}finally{Math.random=original;}}
 
 test('normal branch at .5 preserves position, physical door and connections; no rerolls while inside',()=>{
- const {space,g,commits}=fixture();random(.5,calls=>{
+ const {space,g,commits}=fixture();let effects=0;g.visuals={teleport:()=>effects++};random(.5,calls=>{
   space.update(.016);for(let i=0;i<100;i++)space.update(.016);
   assert.equal(calls(),1);assert.equal(g.camera.position.x,0);assert.equal(g.world.doors[0].angle,1.5);assert.deepEqual(space.data.connections,[]);assert.deepEqual(commits,[]);
   g.camera.position.x=3;space.update(.016);g.camera.position.x=0;space.update(.016);assert.equal(calls(),2);
- });
+ });assert.equal(effects,0,'normal passage never shows transfer distortion');
 });
 test('teleport branch below .5 uses existing safe landing and transfer save event',()=>{
- const {space,g,commits}=fixture();random(.499,()=>space.update(.016));
+ const {space,g,commits}=fixture();let effects=0;g.visuals={teleport(){assert.equal(g.camera.position.x,10);effects++;}};random(.499,()=>space.update(.016));assert.equal(effects,1);
  assert.equal(g.camera.position.x,10);assert.equal(space.data.connections.length,1);assert.equal(space.data.connections[0].arrivalId,'bed');assert.deepEqual(commits,['room_transfer']);assert(space.cooldown>0);
 });
 test('overlapping doorway triggers resolve only once, including following frames',()=>{

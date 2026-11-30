@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {UI_FONT,PAPER_FONT} from '../ui/typography.js';
 
 export function createPaperGeometry(width,height){
  const geometry=new THREE.PlaneGeometry(width,height,28,36),p=geometry.attributes.position;
@@ -35,22 +36,22 @@ export function createDocumentTexture(id,doc){
  ctx.fillStyle='#302d27';ctx.textBaseline='top';
  const margin=118,contentWidth=w-margin*2;
  if(id==='record'){
-  const paragraphs=doc.text.split('\n\n');ctx.font='42px "SimSun","Songti SC",serif';ctx.fillText(paragraphs[0],margin,83);
+  const paragraphs=doc.text.split('\n\n');ctx.font=`42px ${PAPER_FONT}`;ctx.fillText(paragraphs[0],margin,83);
   // Reserve the date field without inventing a story date absent from source.
-  ctx.font='36px "SimSun","Songti SC",serif';if(doc.date)ctx.fillText(doc.date,w-margin-350,88);else {ctx.strokeStyle='#736c5d55';ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(w-margin-350,125);ctx.lineTo(w-margin,125);ctx.stroke();ctx.setLineDash([]);}
-  ctx.font='700 94px "SimSun","Songti SC",serif';let y=185;
+  ctx.font=`36px ${PAPER_FONT}`;if(doc.date)ctx.fillText(doc.date,w-margin-350,88);else {ctx.strokeStyle='#736c5d55';ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(w-margin-350,125);ctx.lineTo(w-margin,125);ctx.stroke();ctx.setLineDash([]);}
+  ctx.font=`700 94px ${PAPER_FONT}`;let y=185;
   for(const line of wrap(ctx,doc.title,contentWidth)){ctx.fillText(line,margin,y);y+=120;}
   y+=25;ctx.fillRect(margin,y,contentWidth,6);y+=65;
-  const gap=64,columnWidth=(contentWidth-gap)/2;ctx.font='54px "SimSun","Songti SC",serif';
+  const gap=64,columnWidth=(contentWidth-gap)/2;ctx.font=`54px ${PAPER_FONT}`;
   const lines=wrap(ctx,paragraphs.slice(1).join('\n\n'),columnWidth),rows=Math.ceil(lines.length/2);
   lines.forEach((line,i)=>ctx.fillText(line,margin+(i>=rows?columnWidth+gap:0),y+(i%rows)*82));
   ctx.strokeStyle='#6b63534d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(w/2,y);ctx.lineTo(w/2,y+rows*82);ctx.stroke();
   const imageY=Math.max(y+rows*82+70,h*.72),imageHeight=Math.min(340,h-margin-imageY);
   if(imageHeight>90){ctx.fillStyle='#87806b0c';ctx.fillRect(margin,imageY,contentWidth,imageHeight);ctx.strokeStyle='#635b4544';ctx.strokeRect(margin,imageY,contentWidth,imageHeight);if(doc.image)ctx.drawImage(doc.image,margin,imageY,contentWidth,imageHeight);}
  }else{
-  ctx.font='700 110px "Microsoft YaHei",sans-serif';let y=150;
+  ctx.font=`700 110px ${UI_FONT}`;let y=150;
   for(const line of wrap(ctx,doc.title,contentWidth)){ctx.fillText(line,margin,y);y+=145;}
-  ctx.fillStyle='#53676d';ctx.fillRect(margin,y+25,contentWidth,8);y+=115;ctx.fillStyle='#302d27';ctx.font='68px "Microsoft YaHei",sans-serif';
+  ctx.fillStyle='#53676d';ctx.fillRect(margin,y+25,contentWidth,8);y+=115;ctx.fillStyle='#302d27';ctx.font=`68px ${UI_FONT}`;
   for(const line of wrap(ctx,doc.text,contentWidth)){if(line){ctx.fillStyle='#6377820b';ctx.fillRect(margin-12,y-12,contentWidth+24,100);ctx.fillStyle='#302d27';ctx.fillText(line,margin,y);}y+=118;}
  }
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
