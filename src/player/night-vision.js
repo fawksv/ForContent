@@ -21,12 +21,12 @@ export class NightVision {
     void main(){vec4 source=texture2D(tDiffuse,vUv);float light=dot(source.rgb,vec3(.2126,.7152,.0722));
     float signal=max(light-.002,0.0)*2.3;
     float gain=pow(signal/(.32+signal),1.15);
-    float vignette=1.0-.55*smoothstep(.15,.72,distance(vUv,vec2(.5)));
+    float vignette=1.0-.42*smoothstep(.15,.72,distance(vUv,vec2(.5)));
     // Soft shoulder and display-brightness compensation preserve pale wall detail.
     // Dark distance stays dark instead of being lifted by a house-wide floodlight.
     float exposure=1.0/pow(max(brightness,1.0),1.0);
     float noise=fract(sin(dot(floor(vUv*resolution)+floor(clock*18.0),vec2(12.9898,78.233)))*43758.5453)-.5;
-    vec3 vision=(vec3(.16,.34,.13)*gain+vec3(.001,.002,.0008)+noise*grain)*vignette*exposure;
+    vec3 vision=(vec3(.18,.32,.145)*gain+vec3(.001,.002,.0008)+noise*grain)*vignette*exposure;
     vision=max(vision,vec3(0.0));
     gl_FragColor=vec4(mix(source.rgb,vision,amount),source.a);}`});
   this.composer.addPass(this.sensor);
@@ -53,8 +53,8 @@ export class NightVision {
   this.layersPass.draw=draw;
   this.sensor.uniforms.amount.value=THREE.MathUtils.smoothstep(amount,0,1);
   this.sensor.uniforms.brightness.value=brightness;
-  this.sensor.uniforms.clock.value=performance.now()/1000;
-  this.sensor.uniforms.grain.value=reducedEffects ? .001 : .003;
+  this.sensor.uniforms.clock.value=reducedEffects ? 0 : performance.now()/1000;
+  this.sensor.uniforms.grain.value=reducedEffects ? .0015 : .004;
   try{this.composer.render();}finally{this.layersPass.draw=null;}
  }
  dispose(){this.composer.dispose();this.sensor.dispose();this.output.dispose();this.sensorLight.removeFromParent();this.infrared.removeFromParent();this.heldInfrared.removeFromParent();}

@@ -40,7 +40,7 @@ function cutBakedDoors(root) {
 export function createImportedApartment(dashboard, { loadAssets = true } = {}) {
     const scene = new THREE.Scene(); scene.background = new THREE.Color(0x02040a);
     // Night interior: warm room lamps, weak moonlight and a dark backdrop.
-    scene.add(new THREE.HemisphereLight(0x8794a3, 0x211c17, .30));
+    scene.add(new THREE.HemisphereLight(0x7c919b, 0x25221e, .40));
     const moon = new THREE.DirectionalLight(0xacc9ed, .22); moon.position.set(-1, 9, 3); moon.target.position.set(-7, 0, 8); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: .1, far: 30 }); moon.shadow.normalBias = .025; scene.add(moon, moon.target);
     // One ceiling lamp per room, plus one in the corridor. Living and dining
     // keep their existing positions; output is gently raised from 2.4 to 2.8.
