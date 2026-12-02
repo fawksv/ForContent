@@ -35,3 +35,13 @@ test('legacy stage-two distribution and inventory survive threat migration and g
 test('Walker searches last confirmed sight and gunshot position, never the unseen live player',()=>{
  const live=new THREE.Vector3(30,1.65,0),last=new THREE.Vector3(4,0,0),targets=[],g={camera:{position:live},world:{logic:{patrolPoints:[]}}},manager=new MonsterManager({g,hidden:false});manager.nav={move:(e,p)=>{targets.push(p.clone());return false;}};manager.visibleLine=()=>true;const e={cfg:MONSTERS.walker,position:new THREE.Vector3(),state:'Chase',lost:2.95,lastSeen:last.clone(),sightClock:1,seesPlayer:false,yaw:0,timer:0,path:[last],aware:true};manager.walker(e,live,'living',.1);assert.equal(e.state,'Search');assert(targets.at(-1).equals(last));manager.sounds.emit('gunshot',new THREE.Vector3(6,0,0),'living');manager.walker(e,live,'living',.1);assert.equal(e.state,'Alert');assert(e.lastSeen.equals(new THREE.Vector3(6,0,0)));assert(!e.lastSeen.equals(live));
 });
+
+ test('wardrobe front leaves share the hiding interaction without tagging unrelated furniture',async()=>{
+ const {SurvivalSpace}=await import('../src/survival/space.js');
+ const names=['Closet002_Madera2_0','p019_Madera2_0','p020_Madera2_0','p018_Madera2_0'];
+ const components=names.map(name=>({name,userData:{editorKey:name}}));
+ const space=new SurvivalSpace({g:{world:{components,logic:{closets:[{id:'hall',component:names[0]}]}}}});
+ space.bindClosets();
+ for(const object of components.slice(0,3)){assert.equal(object.userData.hidingSpot,'hall');assert.equal(object.userData.editorKey,object.name);}
+ assert.equal(components[3].userData.id,undefined);
+ });

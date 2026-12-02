@@ -5,9 +5,12 @@ export const ITEMS=Object.freeze({
  crowbar:{name:'撬棍',category:'weapon',model:'rusty_crowbar.glb',size:.65,damage:30,range:1.9,cooldown:.8,get stagger(){return COMBAT.crowbar;},knockdown:0,rotation:[0,0,0]},
  knife:{name:'菜刀',category:'weapon',model:'kitchen_knife.glb',size:.33,damage:20,range:1.9,cooldown:.45,get stagger(){return COMBAT.short;},knockdown:0,rotation:[1.5707963267948966,0,0]},
  ammo:{name:'手枪弹药',category:'supply',model:'ammo_boxes.glb',size:.18,rounds:10},
+ seal_disc:{name:'古旧金属圆盘',category:'quest',size:.3},
+ seal_stone:{name:'石质三角碎片',category:'quest',size:.32},
+ seal_wood:{name:'烧焦木牌',category:'quest',size:.42},
  ritual:{name:'任务道具（测试占位）',category:'quest',size:.2}
 });
-export const SURVIVAL=Object.freeze({maxHealth:100,slots:9,ammoStack:10,healSeconds:2,damageGrace:.7,maxStamina:100,sprintSeconds:6,regenDelay:1,regenSeconds:8,sprintMultiplier:1.65,staminaPhases:['PHASE_2_OTHERWORLD'],lowHealth:{threshold:25,visual:true,opacity:.3,heartbeat:true,beatSeconds:.85},reserve:0});
+export const SURVIVAL=Object.freeze({maxHealth:100,slots:9,ammoStack:10,healSeconds:2,damageGrace:.7,maxStamina:100,sprintSeconds:6,regenDelay:1,regenSeconds:8,sprintMultiplier:1.65,staminaPhases:['PHASE_2_OTHERWORLD'],lowHealth:{threshold:30,visual:true,opacity:.3,heartbeat:true,beatSeconds:.85},reserve:0});
 export const ITEM_POOLS=Object.freeze({medical:[{item:'medkit',weight:3},{item:'ammo',weight:1}],melee:[{item:'crowbar',weight:1},{item:'knife',weight:1}],supplies:[{item:'ammo',weight:3},{item:'medkit',weight:2}],firearm:[{item:'pistol',weight:1}],quest:[{item:'ritual',weight:1}],weapons:[{item:'pistol',weight:1},{item:'knife',weight:1},{item:'crowbar',weight:1}]});
 // Authored visible table surfaces; randomization never changes coordinates.
 export const DEFAULT_SPAWN_POINTS=[

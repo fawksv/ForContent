@@ -32,10 +32,37 @@ function surface(ctx,w,h,seed,style='news'){
 }
 export function createDocumentTexture(id,doc){
  const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=id==='record'?1960:2172;
+ if(doc.handwritten){
+  const measure=canvas.getContext('2d');measure.font='80px "KaiTi", "楷体", "STKaiti", serif';
+  canvas.height=340+wrap(measure,doc.text,1260).length*123;
+ }
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;surface(ctx,w,h,id==='record'?71:113,id==='record'?'news':'bill');
  ctx.fillStyle='#302d27';ctx.textBaseline='top';
  const margin=118,contentWidth=w-margin*2;
- if(id==='record'){
+ if(doc.handwritten){
+  const rand=random(id==='house-entry-notice'?827:419);
+  const handwriting='"KaiTi", "楷体", "STKaiti", serif';
+  ctx.font=`80px ${handwriting}`;
+  const lines=wrap(ctx,doc.text,contentWidth-40);
+  const emphasisRanges=(doc.emphasis||[]).flatMap(phrase=>{
+   const start=doc.text.indexOf(phrase);return start<0?[]:[[start,start+phrase.length]];
+  });
+  let y=190,textOffset=0;
+  for(const [row,line] of lines.entries()){
+   let x=margin+12+(rand()-.5)*22;
+   const slope=(rand()-.5)*.018;
+   for(const char of line){
+    const size=75+rand()*11;
+    ctx.save();ctx.translate(x,y+Math.sin(x*.015+row)*5+(rand()-.5)*10);ctx.rotate((rand()-.5)*.09+slope);
+    const emphasized=emphasisRanges.some(([start,end])=>textOffset>=start&&textOffset<end);
+    ctx.font=`${rand()>.65?700:400} ${size}px ${handwriting}`;ctx.fillStyle=`rgba(${emphasized?'151,29,23':'38,30,24'},${.8+rand()*.2})`;ctx.fillText(char,0,0);
+    if(rand()>.72){ctx.globalAlpha=.28;ctx.fillText(char,.8,1.2);}
+    ctx.restore();
+    x+=ctx.measureText(char).width;textOffset+=char.length;
+   }
+   y+=117+rand()*10;
+  }
+ }else if(id==='record'){
   const paragraphs=doc.text.split('\n\n');ctx.font=`42px ${PAPER_FONT}`;ctx.fillText(paragraphs[0],margin,83);
   // Reserve the date field without inventing a story date absent from source.
   ctx.font=`36px ${PAPER_FONT}`;if(doc.date)ctx.fillText(doc.date,w-margin-350,88);else {ctx.strokeStyle='#736c5d55';ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(w-margin-350,125);ctx.lineTo(w-margin,125);ctx.stroke();ctx.setLineDash([]);}
@@ -53,6 +80,12 @@ export function createDocumentTexture(id,doc){
   for(const line of wrap(ctx,doc.title,contentWidth)){ctx.fillText(line,margin,y);y+=145;}
   ctx.fillStyle='#53676d';ctx.fillRect(margin,y+25,contentWidth,8);y+=115;ctx.fillStyle='#302d27';ctx.font=`68px ${UI_FONT}`;
   for(const line of wrap(ctx,doc.text,contentWidth)){if(line){ctx.fillStyle='#6377820b';ctx.fillRect(margin-12,y-12,contentWidth+24,100);ctx.fillStyle='#302d27';ctx.fillText(line,margin,y);}y+=118;}
+ }
+ if(doc.burnt){
+  // Char stays in the margins so every word remains readable.
+  const scorch=ctx.createLinearGradient(0,0,w,0);
+  scorch.addColorStop(0,'#1c1009');scorch.addColorStop(.025,'#5b3018');scorch.addColorStop(.075,'#7c461800');scorch.addColorStop(.92,'#7c461800');scorch.addColorStop(.98,'#5b3018');scorch.addColorStop(1,'#180d08');ctx.fillStyle=scorch;ctx.fillRect(0,0,w,h);
+  for(const [x,y,r] of [[25,30,190],[w-20,h-35,210],[w-15,460,95]]){const burn=ctx.createRadialGradient(x,y,5,x,y,r);burn.addColorStop(0,'#160d08');burn.addColorStop(.45,'#4d2914dd');burn.addColorStop(1,'#87532600');ctx.fillStyle=burn;ctx.fillRect(x-r,y-r,r*2,r*2);}
  }
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
  texture.userData.document={id,title:doc.title,text:doc.text};return texture;
@@ -82,6 +115,7 @@ function makeSheet(id,{frontTexture,backTexture,width,height,label,angle=0,thick
 }
 export function createPaperDocument(id,doc,{width=.21,height=.297,label,angle=0}={}){
  const texture=createDocumentTexture(id,doc),backCanvas=document.createElement('canvas');backCanvas.width=768;backCanvas.height=1024;surface(backCanvas.getContext('2d'),768,1024,219,id==='record'?'news':'bill');
+ if(doc.handwritten)height=width*texture.image.height/texture.image.width;
  const backTexture=new THREE.CanvasTexture(backCanvas);backTexture.colorSpace=THREE.SRGBColorSpace;
  return makeSheet(id,{frontTexture:texture,backTexture,width,height,label,angle,thickness:id==='record' ? .00016 : .00022,roughness:id==='record' ? .98 : .88,edgeColor:id==='record'?0xbdb499:0xddd9ca});
 }

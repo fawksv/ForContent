@@ -1,0 +1,39 @@
+FOR CONTENT｜主线逃生与结局交付记录｜2026-12-02
+
+来源：Fawks V’s Space，FC-22（12月2日最新剧情）、FC-23、FC-24，以及本聊天追加要求。主角Jack；不采用旧版复活或献祭仪式结局。
+
+已写入
+1. 程序化圆盘、三角石片、烧焦木牌：倒角、刻痕、锈蚀/炭化、细划痕、少量暗红干涸血迹。世界模型与背包图片使用同一几何/材质。祭品在已有物资表面空闲位置抽取，检查旁边合法Keeper站位和拾取视线；不改补给抽取。随机门解锁后显示和拾取。
+2. 临时对应：圆盘→Marco_P005地下室门；石片→Marco_P011一楼卫生间门；木牌→Marco_P003二楼卫生间门。配置src/story/escape-config.js。门两侧均有凹槽，沿用交互键，嵌入消耗一个任务格。
+3. 每件祭品一只现有Keeper，拿走后继续原地守护。三个归位关闭随机门与旧追踪连接，正门交互进入结局二。普通门50%判定、战斗属性、九格容量、武器和补给规则未调整。
+4. 三祭品位置、拾取/嵌入状态存入原v2存档。旧档增量加入，不清空物品、不重抽武器和补给；旧测试任务物若已存在则保留兼容。新局不再显示旧测试任务物。
+5. 独立for-content.run-record.v1保存本局死亡数；runId与普通存档关联，重试不回滚计数，明确开始新游戏才开始新记录。1–24走原死亡演出，25及以后走迷失；重复触发受dead/ending锁保护。
+6. 结局二原型：第一人称跑出、摔倒、两名原团队成员靠近扶起、预留对话时间、回望、第三人称拉高拉远、三人沿人行道走向原街区Ban车辆、黑屏和原定结局文字。复用男性角色为Jack，仅结局显示；增加可选下肢运行时骨骼与程序步态，正常游戏不替换第一人称系统。按追加反馈压暗为冷暗黎明。
+7. 迷失原型：黑屏衔接最近合法演出点，检查地面/周围空间/顶部净空；现有Walker接管（包括Keeper击杀），程序化抬臂抓颈、摄像机上升/挣扎、复用双手、回望黑洞、投入与结局文字。原敌人暂停隐藏，不受额外伤害。
+8. 右上现有debug面板增加预览结局二/三；仅开发模式?debug=1。预览禁用全部普通/检查点/备用存档写入，不增死亡计数；返回菜单保留玩家正常存档。
+9. 新增一楼卫生间门口手记：仅二阶段可见/可检视，沿用现有烧焦手写纸张，逐字使用本聊天原文；纸面与文字阅读均将“归还他们的祭品”标红。正常放回后首次触发“归还祭品？门上有个洞 难道说是要找到能放在里面的东西…”，沿用楼上手记的一次性记忆，不因伤害中断、切场景而触发。
+10. Hugger追加修复：解除抱附落地后分帧规划同层局部逃离路线，优先转角/门后遮挡点，沿用现有开门与移动；实际跑过至少2米且身体被场景遮挡后，才转移到另一处同样不可见的合法等待点。取消旧10秒无路时转移逻辑。跑步动画改为依据实际位移，等待路径或受阻时不原地跑。
+
+已做验证（发生在新增纸条/Hugger逃离修复与最后祭品朝向修正之前）
+- npm test：117/117通过。
+- npm run build：通过；Three.js大包提示仍在。
+- tests/escape.browser.cjs：三祭品、三个Keeper、九格图片、嵌入、读档恢复、普通死亡1–24、25隐藏结局、刷新计数、两预览存档隔离和终局控制锁通过；零运行时异常。
+- tests/nov30.browser.cjs：现有地下室首次遭遇、摄像机恢复、三衣柜、物资、存档及原死亡重试通过。
+- tests/save-safety.browser.cjs：通过。
+- tests/apartment.browser.cjs（npm run test:browser同一脚本）：公寓完整流程、正常40秒通知、材料、重载、团队、入屋及移动菜单通过，零浏览器异常。
+- tests/monsters.browser.cjs：按三Keeper及现有一秒Hugger驱离更新旧断言后，仍未通过“actual basement / ground / upstairs navigation”；原因未定位，不能记为通过，也未修改导航/怪物属性掩盖失败。
+- tests/house-production.browser.cjs：正式版无调试入口、菜单、旧CP07恢复均执行到背包断言；旧脚本仍断言独立任务九格，已改为确认不存在独立任务栏，尚未重跑。
+
+用户最新要求：写完即停，后续回归由用户试玩。已停止继续测试；新手记、Hugger路线、最终祭品平放修正及生产脚本断言更新均只写入，未回归/未再次构建。dist仍为此轮最后一次构建时版本；试玩最新改动使用开发服务器5178。
+
+原型边界/待补充
+- 结局二对白使用空text与语义direction配置；未擅写最终对白。跑步喘息、摔倒、搀扶、抓颈投掷采用程序镜头与动作原型，没有专门的配音/呼吸音和动作捕捉资源。需要用户试玩验收，不能标为最终动画完成。
+- Jack复用现有男团队成员外观；专属外观、正式跑步/摔倒/双人搀扶/挣扎投掷动画资源仍缺。
+- 隐藏结局通过黑屏调整到合法演出空间，避免直接在任意死亡窄角落抬升穿顶；尚未逐死亡位置人工验收。
+- Hugger追加逃离与纸条尚未运行验证；原跨楼层导航断言失败仍待后续排查。
+- 未清除用户浏览器存档；自动测试使用独立临时Chrome上下文；未提交/清理原有大量工作区修改。
+
+本轮源码入口
+新增：src/core/run-record.js；src/story/escape-config.js；src/story/endings.js；src/survival/escape.js；src/survival/offering-models.js；src/survival/hugger-flee.js；tests/escape.test.js；tests/escape.browser.cjs。
+接入：src/main.js；src/interaction/interaction.js；src/scenes/house-notices.js；src/scenes/team-actors.js；src/story/house-controller.js；src/survival/config.js、state.js、system.js、space.js、monsters.js、monster-animation.js、debug.js。
+现有测试适配：tests/monsters.browser.cjs、nov30.browser.cjs、house-production.browser.cjs。其余原有工作区修改未回退。

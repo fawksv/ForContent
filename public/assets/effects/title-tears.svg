@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 140" preserveAspectRatio="none">
+ <defs><mask id="tears"><path fill="white" d="M0 0h600v140H0z"/>
+ <g fill="black">
+  <path d="M0 36l142-1 28 2 134-2 45 1 251-1v2l-251 1-45-1-134 2-28-2L0 38z"/>
+  <path d="M0 81l97 1 86-3 134 2 116-2 167 1v2l-167-1-116 2-134-2-86 3L0 83z"/>
+  <path d="M75 12l3 0-5 34-1-2zM211 54l2-1-7 49-1-6zM386 15h2l-6 39-1-4zM501 70l3-1-8 50-1-7z"/>
+  <path d="M22 61h19v1H22zM122 104h31v1h-31zM265 21h24v1h-24zM345 103h32v1h-32zM455 48h23v1h-23zM557 111h19v1h-19z"/>
+ </g></mask></defs><path fill="white" mask="url(#tears)" d="M0 0h600v140H0z"/>
+</svg>

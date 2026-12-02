@@ -1,3 +1,4 @@
+import {HURT_DURATION} from '../player/hurt-feedback.js';
 // Presentation only: no render targets, gameplay timers, or persisted state.
 export class VisualEffects {
  constructor(game){
@@ -11,7 +12,7 @@ export class VisualEffects {
   for(let i=0;i<pixels.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const value=seed>>>24;pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=value;pixels.data[i+3]=140;}
   this.layer.querySelector('.scene-grain').style.backgroundImage=`url(${tile.toDataURL()})`;
   document.body.append(this.layer);
-  window.addEventListener('survival:damage',()=>this.damage());
+  window.addEventListener('survival:damage',event=>this.damage(event.detail));
  }
  get reduced(){return this.g.settings.value.reducedEffects||this.motionPreference.matches;}
  pulse(element,keyframes,duration){
@@ -19,7 +20,11 @@ export class VisualEffects {
   this.animations=this.animations.filter(animation=>animation.playState!=='finished');
   this.animations.push(element.animate(keyframes,{duration,easing:'ease-out'}));
  }
- damage(){this.pulse(this.layer.querySelector('.damage-wash'),[{opacity:0},{opacity:this.reduced ? .12 : .28,offset:.12},{opacity:0}],this.reduced?320:650);}
+ damage({cameraShake=true}={}){this.pulse(this.layer.querySelector('.damage-wash'),[{opacity:0},{opacity:this.reduced ? .28 : .78,offset:.06},{opacity:0}],this.reduced?340:520);
+  const strength=!cameraShake||this.motionPreference.matches?0:this.reduced ? .35 : 1;
+  this.g.player.hurtScale=strength;this.g.player.hurtTime=strength?HURT_DURATION:0;
+  const meter=document.querySelector('.health-display');if(meter&&!this.motionPreference.matches)this.pulse(meter,this.reduced?[{transform:'translateX(-2px)'},{transform:'none'}]:[{transform:'translate(0,0)'},{transform:'translate(-7px,2px)',offset:.10},{transform:'translate(5px,-1px)',offset:.28},{transform:'translate(-3px,0)',offset:.48},{transform:'none'}],this.reduced?220:380);
+ }
  teleport(){
   if(this.reduced)return;
   this.pulse(this.layer.querySelector('.transfer-wash'),[{opacity:0},{opacity:.16,offset:.18},{opacity:0}],280);
@@ -31,6 +36,7 @@ export class VisualEffects {
   this.layer.classList.toggle('camera-mode',!!g.cameraView);
   this.layer.classList.toggle('effects-reduced',this.reduced);
   this.layer.classList.toggle('effects-paused',g.paused||document.hidden);
+  for(const animation of this.animations){if(g.paused||document.hidden){if(animation.playState==='running')animation.pause();}else if(animation.playState==='paused')animation.play();}
   const reduced=this.reduced;
   if(reduced&&!this.wasReduced)for(const animation of this.animations)animation.cancel();
   this.wasReduced=reduced;

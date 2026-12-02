@@ -73,10 +73,10 @@ test('attachMonsterAnimation binds existing clips and updates mixer with raw del
  assert.equal(e.run.enabled,true);
 });
 
-test('combat timings and hit rules stay unchanged',()=>{
- assert.equal(MONSTERS.walker.windup,.65);
- assert.equal(MONSTERS.walker.active,.16);
- assert.equal(MONSTERS.walker.recovery,1.4);
+test('walker attacks faster while damage and other combat rules stay unchanged',()=>{
+ assert.equal(MONSTERS.walker.windup,.38);
+ assert.equal(MONSTERS.walker.active,.18);
+ assert.equal(MONSTERS.walker.recovery,.72);
  assert.equal(MONSTERS.walker.damage,30);
  assert.equal(MONSTERS.keeper.windup,1.1);
  assert.equal(MONSTERS.keeper.active,.25);
@@ -118,4 +118,34 @@ test('monster animFade stays in the 0.2 to 0.35 window',()=>{
  for(const type of ['walker','hugger','keeper']){
   assert.ok(MONSTERS[type].animFade>=.2&&MONSTERS[type].animFade<=.35);
  }
+});
+
+test('walker body and arms stay continuous across attack windows without accumulating offsets',()=>{
+ const node=new THREE.Bone();node.name='LeftArm';
+ const e={type:'walker',cfg:MONSTERS.walker,visual:new THREE.Group(),bones:[{node,base:node.quaternion.clone()}]};
+ const fore=new THREE.Bone(),hand=new THREE.Bone();fore.position.y=.35;hand.position.y=.35;
+ e.visual.add(node);node.add(fore);fore.add(hand);
+ e.attackArms=[{side:1,upper:node,fore,hand}];
+ e.attackRest=[node,fore,hand].map(node=>({node,quaternion:node.quaternion.clone()}));
+ node.rotation.x=.7;e.visual.rotation.x=.3;
+ let previous=null,lastArm=null;
+ for(const [state,duration] of [['AttackWindup',e.cfg.windup],['Attack',e.cfg.active],['AttackRecovery',e.cfg.recovery]]){
+  e.state=state;
+  for(let i=0;i<=Math.ceil(duration*120);i++){
+   e.timer=Math.max(0,duration-i/120);
+   updateMonsterAnimation(e,1/120,0,0,false);
+   if(previous!==null)assert.ok(Math.abs(e.visual.rotation.x-previous)<.05);
+   if(lastArm)assert.ok(lastArm.angleTo(node.quaternion)<.12);
+   previous=e.visual.rotation.x;lastArm=node.quaternion.clone();
+   if(state==='Attack'&&i===0){
+    e.visual.updateWorldMatrix(true,true);
+    assert.ok(hand.getWorldPosition(new THREE.Vector3()).z>.3,'hand reaches in front of the body');
+    assert.ok(Math.abs(e.visual.rotation.x)<.01,'attack does not hinge the whole body forward');
+   }
+  }
+ }
+ assert.ok(Math.abs(e.visual.rotation.x)<.001);
+ assert.ok(node.quaternion.angleTo(e.bones[0].base)<.001);
+ e.state='Stagger';updateMonsterAnimation(e,1/120,0,0,false);
+ assert.equal(e.attackPose,null);
 });

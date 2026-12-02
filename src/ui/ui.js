@@ -2,9 +2,10 @@ import {bindingName} from '../core/settings.js';
 export const $=s=>document.querySelector(s);
 export class UI {
  constructor(){this.panel=$('#panel');this.subtitle=$('#subtitle');this.subtitleRemaining=0;this.saveRemaining=0;}
- speak(text,duration=5){this.subtitle.textContent=text;this.subtitleRemaining=duration;}
- update(dt,advanceSubtitle=true){if(advanceSubtitle&&this.subtitleRemaining>0){this.subtitleRemaining-=dt;if(this.subtitleRemaining<=0)this.subtitle.textContent='';}if(this.saveRemaining>0){this.saveRemaining-=dt;$('#save-icon').style.opacity=String(Math.min(1,Math.max(0,this.saveRemaining/.6)));if(this.saveRemaining<=0)$('#save-icon').hidden=true;}}
- clear(){this.subtitle.textContent='';this.subtitleRemaining=0;$('#prompt').textContent='';$('#tutorial').textContent='';this.cameraHint('');}
+ speak(text,duration=5){this.subtitleQueue=[];this.subtitle.textContent=text;this.subtitleRemaining=duration;}
+ speakSequence(lines){const [first,...rest]=lines;if(!first)return;this.speak(first.text,first.duration);this.subtitleQueue=rest;}
+ update(dt,advanceSubtitle=true){if(advanceSubtitle&&this.subtitleRemaining>0){this.subtitleRemaining-=dt;if(this.subtitleRemaining<=0){const next=this.subtitleQueue?.shift();if(next){this.subtitle.textContent=next.text;this.subtitleRemaining=next.duration;}else this.subtitle.textContent='';}}if(this.saveRemaining>0){this.saveRemaining-=dt;$('#save-icon').style.opacity=String(Math.min(1,Math.max(0,this.saveRemaining/.6)));if(this.saveRemaining<=0)$('#save-icon').hidden=true;}}
+ clear(){this.subtitleQueue=[];this.subtitle.textContent='';this.subtitleRemaining=0;$('#prompt').textContent='';$('#tutorial').textContent='';this.cameraHint('');}
  show(html,cls=''){this.panel.className=cls;this.panel.innerHTML=html;this.panel.hidden=false;}
  hide(){this.panel.hidden=true;}
  on(id,fn){$('#'+id)?.addEventListener('click',fn);}

@@ -32,6 +32,10 @@ test('overlapping doorway triggers resolve only once, including following frames
  const {space,g,portal}=fixture();g.world.logic.doorTriggers.push({...portal,id:'overlap'});
  random(.9,calls=>{space.update(.016);space.update(.016);assert.equal(calls(),1);});
 });
+
+test('door physics displacement seeds crossings without rolling or creating a portal',()=>{
+ const {space,g}=fixture();g.world.playerDoorPushed=true;random(0,calls=>{space.update(.016);assert.equal(calls(),0);space.update(.016);assert.equal(calls(),0);assert.equal(space.data.connections.length,0);g.camera.position.x=3;space.update(.016);g.camera.position.x=0;space.update(.016);assert(calls()>0);});
+});
 test('locked phase, hidden player, closed or disabled doors, cooldown and front door do not roll',()=>{
  for(const setup of [f=>f.space.data.basementEncounterCompleted=false,f=>f.s.hidden=true,f=>f.g.gate.move=false,f=>f.g.world.doors[0].angle=0,f=>f.portal.enabled=false,f=>f.space.cooldown=2,f=>f.portal.door='houseExit']){
   const f=fixture();setup(f);random(0,calls=>{f.space.update(.016);assert.equal(calls(),0);assert.equal(f.g.camera.position.x,0);});

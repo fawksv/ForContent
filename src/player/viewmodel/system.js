@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {clone as skeletonClone} from 'three/addons/utils/SkeletonUtils.js';
 import {ViewmodelAnimator} from './animator.js';
 import {loadModel} from '../../core/model-cache.js';
 import {VIEWMODELS,COMMON_CLIPS,VIEWMODEL_SETTINGS as SETTINGS} from './config.js';
 import {HANDS_MODEL,needsHands,attachHands} from './hands.js';
 import {GRIP_PRESETS,setGrip} from './grips.js';
+import {preparePistolReload,updatePistolReload} from './pistol-reload.js';
 
 export class ViewmodelSystem {
  constructor(game){
@@ -52,7 +54,7 @@ export class ViewmodelSystem {
   const grip=GRIP_PRESETS[id];if(grip)root.position.fromArray(grip.pivot).negate();
   const weapon=new THREE.Group();weapon.name='HeldModel';if(grip){weapon.position.fromArray(grip.weapon.position);weapon.rotation.fromArray(grip.weapon.rotation);weapon.scale.setScalar(grip.weapon.scale);}root.add(weapon);
   if(cfg.external&&!this.previewId){root.userData.loaded=true;return root;}
-  const finishHands=async()=>{if(needsHands(id))await attachHands(root,id,grip);if(this.assets.get(id)!==root){root.removeFromParent();root.userData.handMaterials?.forEach(m=>m.dispose());root.userData.handGeometries?.forEach(m=>m.dispose());return false;}return true;};
+  const finishHands=async(model)=>{if(needsHands(id))await attachHands(root,id,grip);if(id==='pistol'&&model)await preparePistolReload(root,weapon,model);if(this.assets.get(id)!==root){root.removeFromParent();root.userData.handMaterials?.forEach(m=>m.dispose());root.userData.handGeometries?.forEach(m=>m.dispose());return false;}return true;};
   if(cfg.procedural){this.buildProcedural(weapon,cfg.procedural);finishHands().then(ok=>{if(ok)root.userData.loaded=true;},e=>{root.userData.assetError=String(e.message);root.userData.loaded=true;});return root;}
   const mount=gltf=>{
    if(this.assets.get(id)!==root||root.userData.loaded)return;
@@ -64,7 +66,7 @@ export class ViewmodelSystem {
     root.userData.parts=[];model.traverse(node=>{if(/slide|magazine|bolt|trigger/i.test(node.name))root.userData.parts.push(node.name);});
     if(gltf.animations.length)this.registerMixer(id,new THREE.AnimationMixer(model),Object.fromEntries(gltf.animations.map(clip=>[clip.name,clip])));
    };
-   if(needsHands(id)){finishHands().then(ok=>{if(ok)finish();},error=>{root.userData.assetError=String(error.message);finish();});return;}
+   if(needsHands(id)){finishHands(model).then(ok=>{if(ok)finish();},error=>{root.userData.assetError=String(error.message);finish();});return;}
    finish();
   };
   loadModel(cfg.model).then(mount,error=>{root.userData.assetError=String(error.message);});return root;
@@ -110,13 +112,20 @@ export class ViewmodelSystem {
   if(swapped)this.display('medkit');this.emit('heal',{item:'medkit'});
   return this.animator.play('Heal',clip,{onComplete:()=>{this.display(null);onComplete?.();this.switchTo(this.choose());},onMarker:()=>{},onCancel})&&!!(this.healSwap={old,swapped,at:COMMON_CLIPS.Heal.swapAt});
  }
- cancelAction(){this.animator.cancel();this.healSwap=null;this.hitStop=0;this.serial++;}
+ cancelAction(){updatePistolReload(this.assets.get('pistol'),null);this.animator.cancel();this.healSwap=null;this.hitStop=0;this.serial++;}
  cancelHeal(){if(this.state!=='Heal')return false;this.cancelAction();this.display(null);return true;}
  suspend(reason){this.blocks.add(reason);this.cancelAction();this.display(null);this.animator.state='Holstered';}
  resume(reason){this.blocks.delete(reason);}
  die(){this.cancelAction();this.dead=true;this.desiredId=null;this.flash.visible=false;this.flashTime=0;this.worldFlash.intensity=0;this.animator.play('Death',COMMON_CLIPS.Death,{onComplete:()=>{this.display(null);this.animator.state='Holstered';}});}
  reset(){this.cancelAction();this.display(null);this.weaponInstance=null;this.desiredId=null;this.dead=false;this.blocks.clear();this.look.set(0,0);this.sway.set(0,0);this.wall=this.walk=this.run=this.bobPhase=0;this.motion.position.set(0,0,0);this.motion.rotation.set(0,0,0);this.flash.visible=false;this.flashTime=0;this.worldFlash.removeFromParent();this.worldFlash.intensity=0;}
- muzzle(){this.flashTime=.055;this.flash.visible=true;this.emit('shoot');if(this.worldFlash.parent!==this.g.world.scene)this.g.world.scene.add(this.worldFlash);this.worldFlash.position.copy(this.g.camera.position);this.worldFlash.intensity=4;}
+ prepareWorldLight(){if(this.worldFlash.parent!==this.g.world.scene)this.g.world.scene.add(this.worldFlash);}
+ grabHandsPose(phase,time=0){
+  if(!phase){this.grabHands?.removeFromParent();this.grabHands=null;return;}
+  if(!this.grabHands){const source=this.assets.get('pistol')?.getObjectByName('GripAnchor');if(!source)return;this.grabHands=new THREE.Group();this.grabHands.add(skeletonClone(source));this.scene.add(this.grabHands);}
+  const rise=phase==='rise',weight=['grab','slam','throw','rise'].includes(phase)?1:0;this.grabHands.visible=!!weight;
+  this.grabHands.position.set(.16,-.27+(rise?.05:0),-.43);this.grabHands.rotation.set(rise?-.6:-.25,0,Math.sin(time*9)*.04);
+ }
+ muzzle(){this.flashTime=.055;this.flash.visible=true;this.emit('shoot');this.prepareWorldLight();this.worldFlash.position.copy(this.g.camera.position);this.worldFlash.intensity=4;}
  impact(monster,position){this.emit(monster?'hit-monster':'hit-environment',{position});if(this.currentId==='crowbar'){this.hitStop=SETTINGS.hitStop;this.shake=1;}this.emit('impact',{monster});}
  wallAmount(){const g=this.g;if(!g.world||!this.currentId||this.external.has(this.currentId))return 0;g.camera.updateMatrixWorld();g.world.scene.updateMatrixWorld(true);this.ray.setFromCamera(new THREE.Vector2(),g.camera);this.ray.far=SETTINGS.wallFar;const hit=this.ray.intersectObjects(g.world.scene.children,true).find(h=>g.player.visible(h.object)&&!h.object.userData.ignoreRay&&!(h.normal&&Math.abs(h.normal.y)>.7));return hit?1-THREE.MathUtils.smoothstep(hit.distance,SETTINGS.wallNear,SETTINGS.wallFar):0;}
  update(dt){
@@ -142,8 +151,9 @@ export class ViewmodelSystem {
   if(this.currentId==='pistol'){const offset=new THREE.Vector3(...cfg.muzzle).applyEuler(this.motion.rotation);this.flash.position.copy(this.motion.position).add(offset);}
   const external=this.external.get(this.currentId);if(external?.styles?.transform&&external.element)external.element.style.transform=external.styles.transform+` translate(${(-this.sway.x*12).toFixed(2)}px,${(breath*300).toFixed(2)}px)`;
   const mixer=this.mixers.get(this.currentId);mixer?.mixer.update(dt-stopped);
+  updatePistolReload(this.assets.get('pistol'),this.currentId==='pistol'&&this.state==='Reload'&&this.animator.action?this.animator.action.time/this.animator.action.clip.duration:null);
  }
- render(renderer){if(!this.currentId&&!this.flash.visible)return;const auto=renderer.autoClear;renderer.autoClear=false;try{renderer.clearDepth();renderer.render(this.scene,this.camera);}finally{renderer.autoClear=auto;}}
+ render(renderer){if(!this.currentId&&!this.flash.visible&&!this.grabHands?.visible)return;const auto=renderer.autoClear;renderer.autoClear=false;try{renderer.clearDepth();renderer.render(this.scene,this.camera);}finally{renderer.autoClear=auto;}}
  renderWorld(render){const camera=this.g.camera,rotation=camera.quaternion.clone();try{if(this.shake&&!this.g.settings.value.reducedEffects){const amount=this.shake*SETTINGS.shake;camera.rotateX(Math.sin(this.clock*80)*amount);camera.rotateY(Math.cos(this.clock*95)*amount*.5);}render();}finally{camera.quaternion.copy(rotation);camera.updateMatrixWorld();}}
 }
 

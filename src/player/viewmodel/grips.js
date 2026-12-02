@@ -10,13 +10,13 @@ const closed=fingers([-.6,-1.7,-1.2],[-.65,-1.75,-1.2],[-.7,-1.7,-1.2],[-.75,-1.
 const authored={
  crowbar:{anchor:{position:[.12,0,0],rotation:[-Math.PI/2,0,0]},pivot:[.12,0,0],hand:hand([.015,-.058,.0259],[0,0,Math.PI],closed,.9),view:{position:[.26,-.20,-.62],rotation:[-.12,-.2,-1.12]}},
  knife:{weapon:{position:[.012,-.0218,.0028]},view:{position:[.22,-.20,-.62],rotation:[.12,.4,-.55]},anchor:{position:[-.014,.09,.12],rotation:[-2.110,.605,1.448]},pivot:[-.014,.09,.12],hand:hand([.02,-.075,-.005],[0,0,Math.PI],fingers([-.6,-1.65,-1.2],[-.65,-1.7,-1.2],[-.7,-1.65,-1.2],[-.75,-1.55,-1.15],[-.4,-.8,-.6]),.9)},
- pistol:{view:{position:[.2,-.13,-.58],rotation:[-.06,Math.PI,.04]},anchor:{position:[0,-.03,-.105],rotation:[0,0,0]},hand:hand([-.065,0,.005],[0,0,Math.PI/2],fingers([-.05,-.15,-.12],[-.8,-1.4,-1.1],[-.9,-1.45,-1.15],[-1,-1.4,-1.15],[-.2,-.45,-.4]),.9)},
+ pistol:{weapon:{position:[-.012,0,0]},view:{position:[.2,-.13,-.58],rotation:[-.06,Math.PI,.04]},anchor:{position:[0,-.03,-.105],rotation:[0,0,0]},hand:hand([-.065,0,.005],[0,0,Math.PI/2],fingers([-.05,-.15,-.12],[-.8,-1.4,-1.1],[-.9,-1.45,-1.15],[-1,-1.4,-1.15],[-.2,-.45,-.4]),.9)},
  camera:{anchor:{position:[.075,-.025,.015],rotation:[0,0,0]},hand:hand([.025,-.06,.03],[0,-Math.PI/2,.08],fingers([-.25,-.5,-.3],[-.6,-1.1,-.8],[-.7,-1.2,-.9],[-.8,-1.2,-.9],[-.15,-.4,-.35]),.9)},
  phone:{anchor:{position:[.045,-.035,.005],rotation:[0,0,0]},hand:hand([.02,-.065,.025],[0,-Math.PI/2,.12],fingers([-.45,-.7,-.5],[-.5,-.8,-.55],[-.55,-.9,-.6],[-.6,-.9,-.65],[-.1,-.2,-.15]),.9)},
  flashlight:{anchor:{position:[0,0,.035],rotation:[0,0,0]},hand:hand([.035,-.065,0],[0,-Math.PI/2,0],fingers([-.7,-1.2,-.9],[-.8,-1.25,-1],[-.85,-1.3,-1],[-.9,-1.3,-1.05],[-.2,-.55,-.4]),.9)}
 };
-authored.pistol.hand.fingers.index=[[-1.1,0,0],[.05,0,0],[.05,0,0]];
-authored.pistol.hand.fingers.thumb=[[.8,0,0],[1,0,0],[.7,0,0]];
+authored.pistol.hand.fingers.index=[[.65,0,0],[1.25,0,0],[.85,0,0]];
+authored.pistol.hand.fingers.thumb=[[.01091,.12961,-.16515],[.03949,.02357,-1.01276],[.3,0,0]];
 authored.pistol.hand.wrist=[0,0,.2];
 export const DEFAULT_GRIPS=Object.fromEntries(Object.entries(authored).map(([id,p])=>[id,{
  version:1,id,view:{position:[...VIEWMODELS[id].position],rotation:[...VIEWMODELS[id].rotation],fov:VIEWMODELS[id].observeFov||60,...p.view},

@@ -52,6 +52,7 @@ export class InteractionSystem {
     }
     house(obj) {
         const g = this.game, id = obj.userData.id;
+        if (obj.userData.offering) { g.survival.escape.insert(obj.userData.offering); return; }
         if (obj.userData.hidingSpot) { g.survival.space.enterCloset(obj.userData.hidingSpot); return; }
         if (obj.userData.spawnId) { g.survival.pickup(obj.userData.spawnId); return; }
         if (obj.userData.door) { if (g.world.toggleDoor(id, g.camera.position)) g.audio.play('door'); return; }
@@ -77,6 +78,7 @@ export class InteractionSystem {
         const hints = this.textReading ? 'R / Esc 返回检视' : `${item.allowRotation ? '左键拖动旋转 · ' : ''}滚轮拉近 / 拉远 · 右键复位${item.allowReading ? ' · R 阅读' : ''} · Esc 放回`;
         g.ui.show(`<section class="inspection-toolbar" aria-label="物品检视"><strong id="inspection-title"></strong><span>${hints}</span><div class="inspection-buttons">${item.allowRotation ? '<button id="inspect-left" aria-label="向左旋转">↶</button><button id="inspect-right" aria-label="向右旋转">↷</button>' : ''}<button id="inspect-out" aria-label="拉远">－</button><button id="inspect-in" aria-label="拉近">＋</button><button id="inspect-reset">复位</button>${item.allowReading ? `<button id="inspect-read" aria-expanded="${this.textReading}">${this.textReading ? '返回物品' : '文字阅读'}</button>` : ''}<button id="close-read">放回原位</button></div></section><article id="inspection-text" class="paper ${item.type === 'document' && item.id === 'record' ? 'newspaper' : ''}" ${this.textReading ? '' : 'hidden'}><h2></h2><p></p>${item.backText ? '<h3>背面文字</h3><p id="inspection-back-text"></p>' : ''}</article>`, 'inspection');
         document.querySelector('#inspection-title').textContent = item.name; document.querySelector('#inspection-text h2').textContent = item.title || item.name; document.querySelector('#inspection-text p').textContent = item.text;
+        if(item.emphasis?.length){const paragraph=document.querySelector('#inspection-text p');paragraph.replaceChildren();let rest=item.text;while(rest){let match=null,index=rest.length;for(const phrase of item.emphasis){const at=rest.indexOf(phrase);if(at>=0&&at<index){index=at;match=phrase;}}if(!match){paragraph.append(document.createTextNode(rest));break;}paragraph.append(document.createTextNode(rest.slice(0,index)));const mark=document.createElement('span');mark.style.color='#a12a20';mark.textContent=match;paragraph.append(mark);rest=rest.slice(index+match.length);}}
         const back = document.querySelector('#inspection-back-text'); if (back) back.textContent = item.backText;
         g.ui.on('inspect-read', () => this.inspection.toggleReading()); g.ui.on('inspect-reset', () => this.inspection.resetView()); g.ui.on('inspect-in', () => this.inspection.zoom(1.12)); g.ui.on('inspect-out', () => this.inspection.zoom(1 / 1.12));
         g.ui.on('inspect-left', () => this.inspection.rotate(-24, 0)); g.ui.on('inspect-right', () => this.inspection.rotate(24, 0)); g.ui.on('close-read', () => { if (this.inspection.close()) { g.ui.hide(); this.stopDrag(); } });

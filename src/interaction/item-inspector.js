@@ -6,7 +6,7 @@ export class ItemInspector {
  constructor(camera){
   this.camera=camera;this.state='idle';this.rotation=new THREE.Euler(0,0,0,'YXZ');this.zoom=1;
   this.scene=new THREE.Scene();this.scene.name='inspection-overlay';
-  this.scene.add(new THREE.HemisphereLight(0xfff3e1,0x7f92ac,2));
+  this.hemisphere=new THREE.HemisphereLight(0xfff3e1,0x7f92ac,2);this.scene.add(this.hemisphere);
   this.key=new THREE.DirectionalLight(0xfff1db,2.3);this.fill=new THREE.DirectionalLight(0xd1e2ff,.9);this.scene.add(this.key,this.key.target,this.fill,this.fill.target);
   this.dimmerScene=new THREE.Scene();this.dimmerCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,2);
   this.dimmer=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0,depthTest:false,depthWrite:false}));this.dimmer.position.z=-1;this.dimmerScene.add(this.dimmer);
@@ -14,6 +14,8 @@ export class ItemInspector {
  get active(){return this.state!=='idle';}
  open(object,{rotation=[0,0,0],distance=null,minDistance=null,maxDistance=null,allowRotation=true,dim=.34,onReturn=()=>{}}={}){
   if(this.active||!object?.isObject3D)return false;
+  const lighting=object.userData.inspectionLighting;
+  this.hemisphere.intensity=lighting?.hemisphere??2;this.key.intensity=lighting?.key??2.3;this.fill.intensity=lighting?.fill??.9;
   object.updateWorldMatrix(true,true);const bounds=new THREE.Box3().setFromObject(object),size=bounds.getSize(new THREE.Vector3());
   if(bounds.isEmpty())return false;
   this.object=object;this.parent=object.parent;this.index=this.parent?.children.indexOf(object)??-1;
@@ -43,6 +45,7 @@ export class ItemInspector {
   else object.removeFromParent();
   object.position.copy(this.original.position);object.quaternion.copy(this.original.quaternion);object.scale.copy(this.original.scale);object.visible=this.original.visible;object.matrix.copy(this.original.matrix);object.matrixAutoUpdate=this.original.matrixAutoUpdate;object.updateMatrixWorld(true);
   this.object=null;this.state='idle';this.dimmer.material.opacity=0;
+  this.hemisphere.intensity=2;this.key.intensity=2.3;this.fill.intensity=.9;
  }
  cancel(){if(this.active)this.restore();}
  update(dt){
